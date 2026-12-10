@@ -142,6 +142,9 @@ body[data-mode=title] #hud,body[data-mode=title] #mapui,body[data-mode=title] #c
 @keyframes tbob{from{transform:translate(0,-50%)}to{transform:translate(6px,-50%)}}
 .tm .warn{color:#ffb45c}
 .ov{z-index:10}
+#talk.bosstalk{background:linear-gradient(#f6f1e6,#f6f1e6) padding-box,linear-gradient(90deg,#e8413c,#ff8a2a,#ffb45c,#ff8a2a,#e8413c) border-box}
+#talk.bosstalk .who{color:#c2361f}
+#talk.bosstalk .go{background:linear-gradient(#ff7a5a,#e0402a);color:#fff;box-shadow:0 5px 0 #a8321f,0 0 24px rgba(255,120,80,.45)}
 
 /* ---------- grouped menus ---------- */
 .card h2{margin-bottom:12px}
@@ -220,7 +223,7 @@ button.pill:active{box-shadow:0 2px 8px rgba(0,0,0,.35)}
   <div class="g"><button class="pad" id="bj">Jump</button></div>
 </div>
 <div id="titlescr" class="hide"><h1 class="tt"><span>Number</span><span>Quest</span><i class="tag">Cameron's</i></h1><div class="tm" id="tmenu" role="menu"></div><div class="tfoot">Made for Cameron · 2026</div></div>
-<div id="talk" class="hide" role="dialog"><div class="who">Mumzy the Rainbow Mummy</div><p id="tp"></p><div class="row"><button class="go" id="tgo">Let's go!</button></div></div>
+<div id="talk" class="hide" role="dialog"><div class="who" id="twho">Mumzy the Rainbow Mummy</div><p id="tp"></p><div class="row"><button class="go" id="tgo">Let's go!</button></div></div>
 <svg id="thief" class="hide" viewBox="0 0 84 84" aria-hidden="true"><path d="M20 40 C4 30 2 18 6 12 C12 22 16 24 24 30Z M64 40 C80 30 82 18 78 12 C72 22 68 24 60 30Z" fill="#4a1f70"/><circle cx="42" cy="46" r="24" fill="#8a3cc8"/><path d="M30 26 L24 8 L37 22Z M54 26 L60 8 L47 22Z" fill="#ffd23f"/><circle cx="34" cy="42" r="8" fill="#fff"/><circle cx="50" cy="42" r="8" fill="#fff"/><circle cx="36" cy="43" r="4" fill="#13243f"/><circle cx="52" cy="43" r="4" fill="#13243f"/><path d="M30 55 Q42 66 54 55Z" fill="#fff" stroke="#13243f" stroke-width="3" stroke-linejoin="round"/><path d="M60 60 l12 10 l-6 2z" fill="#e8413c"/></svg>
 <div id="ov" class="ov hide"><div class="card" id="card" role="dialog" aria-live="polite"></div></div>
 <script>
@@ -825,8 +828,9 @@ const FACTS=[
  'Some ant colonies are huge. One supercolony of Argentine ants stretches for thousands of kilometres across Europe, with billions of ants who all get along.',
  'Ants were around when dinosaurs were alive, more than 100 million years ago. Scientists have found ancient ants stuck in tree sap that turned into amber.'
 ];
-const TALK={on:false,full:'',i:0};
-let lastFact=-1;function showTalk(){let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===lastFact&&FACTS.length>1);lastFact=k;TALK.full=`Hello, Doogoo! I'm Mumzy, the Rainbow Mummy. Here's a cool ant fact: ${FACTS[k]} Now go beat those questions!`;TALK.i=0;TALK.on=true;const t=$('#talk');t.classList.remove('hide');$('#tp').textContent='';snd(300,.3,'sine',.08,1.6)}
+const TALK={on:false,full:'',i:0,kind:'mumzy',voice:[620,780],last:0};
+function talkDone(){if(TALK.kind==='boss')bossGo();else endTalk()}
+let lastFact=-1;function showTalk(){let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===lastFact&&FACTS.length>1);lastFact=k;TALK.kind='mumzy';TALK.voice=[620,780];$('#twho').textContent='Mumzy the Rainbow Mummy';$('#tgo').textContent="Let's go!";$('#talk').classList.remove('bosstalk');TALK.full=`Hello, Doogoo! I'm Mumzy, the Rainbow Mummy. Here's a cool ant fact: ${FACTS[k]} Now go beat those questions!`;TALK.i=0;TALK.last=0;TALK.on=true;const t=$('#talk');t.classList.remove('hide');$('#tp').textContent='';snd(300,.3,'sine',.08,1.6)}
 function hideTalk(){TALK.on=false;$('#talk').classList.add('hide')}
 function endTalk(){if(!L||!L.intro)return;hideTalk();L.intro.ph='leave';burst(L.intro.x,GY-110,RB,24);snd(600,.25,'triangle',.08,1.5)}
 
@@ -1191,7 +1195,7 @@ function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;return `<div c
   <div class="ans">${q.c.map((a,i)=>`<button data-a="${a}" data-k="${i+1}">${disp(a)}</button>`).join('')}</div>`}
 function ask(gt){
   if(L.asking||L.over)return;L.asking=true;keys.l=keys.r=0;padsOff();
-  if(gt.boss){L.boss={gt,i:0,end:0};if(AC)setMusic();snd(110,.6,'sawtooth',.08,.5);bossCard();return}
+  if(gt.boss){bossTalk(gt);return}
   const q=L.qs[L.qi]||GEN[L.w](L.l);L.cur={q,gt,tries:0};
   showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}</span><span>World ${L.w+1}-${L.l}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>`);
 }
@@ -1288,7 +1292,7 @@ function ui(){
 }
 function enter(){if(MAP.q.length)return;const n=MAP.nodes[MAP.cur];if(!n.open)return;snd(520,.1,'triangle');if(mode==='map')setLevels(MAP.cur);else startLevel(MAP.w,n.l)}
 $('#go').addEventListener('click',enter);
-$('#tgo').addEventListener('click',endTalk);
+$('#tgo').addEventListener('click',talkDone);
 $('#tp').addEventListener('click',()=>{TALK.i=TALK.full.length;$('#tp').textContent=TALK.full});
 $('#ml').addEventListener('click',()=>walkTo((MAP.q.length?MAP.q[MAP.q.length-1]:MAP.cur)-1));
 $('#mr').addEventListener('click',()=>walkTo((MAP.q.length?MAP.q[MAP.q.length-1]:MAP.cur)+1));
@@ -1307,12 +1311,28 @@ $('#bj').addEventListener('pointerdown',e=>{e.preventDefault();jbuf=.15;$('#bj')
 addEventListener('keydown',e=>{
   if(!ov.classList.contains('hide')){const n=+e.key;if(n>=1&&n<=4){const b=card.querySelector(`.ans button[data-k="${n}"]`);if(b)answer(b)}return}
   if(mode==='title'){titleKey(e);return}
-  if(TALK.on&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(TALK.i<TALK.full.length){TALK.i=TALK.full.length;$('#tp').textContent=TALK.full}else endTalk();return}
+  if(TALK.on&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(TALK.i<TALK.full.length){TALK.i=TALK.full.length;$('#tp').textContent=TALK.full}else talkDone();return}
   if(mode==='play'){if(e.key==='ArrowLeft'||e.key==='a')keys.l=1;if(e.key==='ArrowRight'||e.key==='d')keys.r=1;if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){jbuf=.15;e.preventDefault()}}
   else{if(e.key==='ArrowLeft')$('#ml').click();if(e.key==='ArrowRight')$('#mr').click();if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}}});
 addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.l=0;if(e.key==='ArrowRight'||e.key==='d')keys.r=0});
 addEventListener('blur',()=>{keys.l=keys.r=0;padsOff()});
 
+
+
+/* ---------- boss pre-fight banter ---------- */
+const BLINES=[
+ ['Bzzz! I am {B}, and you have bumbled into my hive of {L}! My carrying is legendary. Prepare to be ADDED to my collection!','Halt, little rider! In this meadow, the only thing that adds up is your DEFEAT. Plus one!','{B} here! My stinger is sharp, but my sums are sharper. Let us see if you can bee-t me!'],
+ ['Rumble rumble! I am {B}! You think you can subtract ME? I am solid rock, kid. Nothing gets taken away from me!','Welcome to my cave of {L}! I borrow tens all day long, and I NEVER give them back!','{B} does not crack under pressure. Ten minus nine? Easy. Beating me? IMPOSSIBLE!'],
+ ['RIBBIT! I am {B}, the king of {L}! I multiply faster than tadpoles in springtime!','You hopped into the wrong jungle, Doogoo. My times tables are times... TERRIBLE for you!','Croak! Two times nothing is nothing, and that is what you will be after this!'],
+ ['Sssssay hello to {B}! Here in the sands of {L}, I share NOTHING. Especially not victory!','I will divide you from your dragon! Then I will share the remainder with my worm friends!','The desert is hot, but my division is HOTTER. Let us see how you split under pressure!'],
+ ['Behold, {B}! I am the biggest slice in the bakery, and I will make your fractions CRUMBLE!','You want a piece of me? Ha! Which piece? One half? One quarter? You will NEVER get the whole thing!','My frosting is sweet, but these fractions are tough cookies. Prepare to be BAKED!'],
+ ['Tick, tock, tick, tock. I am {B}! Your time in {L} is about to run OUT!','Shapes and clocks are my specialty. And YOUR shape is... a loser-gon!','It is half past DEFEAT o\'clock, Doogoo. Set your watch to LOSING!'],
+ ['ROAR! Er, I mean, hello! I am {B}! These big numbers are as hot as my lava breath!','Thousands, millions, BILLIONS! My numbers are so big they will melt your brain!','You round up, I round DOWN... you, that is! To the nearest LOSS!'],
+ ['Greetings, Earth rider. I am {B} from Planet Zog. Our computers say your chances are... zero remainder!','Bleep bloop! On Planet Zog, we solve grade 4 math before breakfast. Prepare for abduction... by NUMBERS!','Take me to your leader! Oh wait, it is you? Ha! Let us see if your brain is out of this world!']];
+function bossTalk(gt){const B=BOSSES[L.w],lines=BLINES[L.w],ln=lines[Math.floor(Math.random()*lines.length)];
+  TALK.kind='boss';TALK.voice=[150,240];TALK.full=ln.replace(/\{B\}/g,B.name).replace(/\{L\}/g,WORLDS[L.w].lv[L.l-1]);TALK.i=0;TALK.last=0;TALK.on=true;TALK.gt=gt;
+  $('#twho').textContent=B.name;$('#tgo').textContent='Fight!';const t=$('#talk');t.classList.add('bosstalk');t.classList.remove('hide');$('#tp').textContent='';snd(110,.6,'sawtooth',.08,.5)}
+function bossGo(){if(!L||!TALK.gt)return;const gt=TALK.gt;TALK.gt=null;hideTalk();$('#talk').classList.remove('bosstalk');L.boss={gt,i:0,end:0};if(AC)setMusic();snd(160,.5,'sawtooth',.08,.6);bossCard()}
 
 /* ---------- title screen ---------- */
 let TSEL=0,TCONF=false;
@@ -1369,7 +1389,8 @@ function frame(ts){
     else{upMap(dt);if(mode==='map'){c.setTransform(DPR*S,0,0,DPR*S,0,0);drMap()}else drLevels();c.setTransform(DPR*S,0,0,DPR*S,0,oy*DPR*S);c.translate(-cam,0);drParts()}
   atmos();
   drPreview();
-  if(TALK.on&&TALK.i<TALK.full.length){TALK.i=Math.min(TALK.full.length,TALK.i+dt*42);$('#tp').textContent=TALK.full.slice(0,Math.floor(TALK.i))}
+  if(TALK.on&&TALK.i<TALK.full.length){TALK.i=Math.min(TALK.full.length,TALK.i+dt*42);const n=Math.floor(TALK.i);$('#tp').textContent=TALK.full.slice(0,n);
+    if(n>TALK.last){const ch=TALK.full[n-1]||' ';if(/[A-Za-z0-9]/.test(ch)&&n%2===0){const v=TALK.voice,f=v[0]+((ch.charCodeAt(0)*37)%9)/8*(v[1]-v[0]);snd(f,.035,TALK.kind==='boss'?'sawtooth':'square',.035)}TALK.last=n}}
   if(mode==='play'&&L&&L.boss)bossTick();
   }catch(err){console.error(err)}
   requestAnimationFrame(frame);
