@@ -159,6 +159,29 @@ body[data-mode=title] #hud,body[data-mode=title] #mapui,body[data-mode=title] #c
 .story b{color:#a8401c;background:linear-gradient(transparent 58%,rgba(255,196,90,.5) 58%);padding:0 1px}
 .stt{font:800 20px/1.2 "Baloo 2",system-ui,sans-serif;color:#5a3a8a;margin-bottom:6px}
 .storybox.hide{display:none}
+#learn{position:fixed;inset:0;z-index:15;background:radial-gradient(120% 80% at 70% 0%,#2a1e55 0%,#120e2e 55%,#080a1c 100%);color:#f4ecd8;overflow:auto;touch-action:pan-y}
+#lwrap{min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box;gap:12px}
+.lhd{display:flex;align-items:center;gap:14px}
+.lti{display:flex;flex-direction:column;min-width:0}
+.lti b{font:800 clamp(24px,4vw,34px)/1.05 "Baloo 2",system-ui,sans-serif;color:#ffd98a}
+.lti span{font-size:15px;color:rgba(244,236,216,.75)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,44vw),1fr));gap:12px;align-content:start}
+.ltile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:20px;padding:14px 16px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:0 0 0 1px rgba(159,245,230,.18) inset,0 8px 24px rgba(0,0,0,.3);color:#f4ecd8;cursor:pointer}
+.ltile i{font:800 40px/1 "Baloo 2",system-ui,sans-serif;font-style:normal;color:var(--c);text-shadow:0 0 18px var(--c);width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(0,0,0,.25);margin-bottom:6px}
+.ltile b{font:800 20px/1.15 "Baloo 2",system-ui,sans-serif}
+.ltile span{font-size:14px;color:rgba(244,236,216,.7)}
+.ltile:active{transform:translateY(2px)}
+.lmain{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.lstage{position:relative;flex:1 1 auto;width:100%;min-height:min(62.5vw,60vh);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(159,245,230,.2) inset,0 10px 30px rgba(0,0,0,.4)}
+#lcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lpanel{background:#f6f1e6;color:#2a2550;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ltxt{font-size:clamp(17px,2.3vw,20px);line-height:1.5}
+.ltxt b{color:#a8401c}
+.lbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lnav{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e6dcc6;padding-top:10px}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.lmain{flex-direction:row;align-items:stretch}.lstage{flex:1 1 62%;width:auto;min-height:0}.lpanel{flex:0 0 34%;overflow:auto}.ltxt{flex:1}}
+@media(max-height:520px) and (orientation:landscape){.lmain{flex-direction:row;align-items:stretch}.lstage{flex:1 1 58%;width:auto;min-height:0}.lpanel{flex:0 0 40%;overflow:auto}.ltxt{font-size:15px}}
+
 .victory{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%);z-index:25;pointer-events:none;text-align:center;width:min(92vw,760px);animation:vpop 3s ease forwards}
 .victory small{display:block;font:800 clamp(16px,2.6vw,22px)/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9ff5e6;text-shadow:0 0 14px rgba(124,245,230,.7);margin-bottom:6px}
 .victory b{display:block;font:800 clamp(34px,7vw,64px)/1.05 "Baloo 2",system-ui,sans-serif;color:#ffd98a;background:linear-gradient(#fff6d0,#ffc04a 60%,#ff8a2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #5a2a10) drop-shadow(0 0 22px rgba(255,180,80,.65));text-wrap:balance}
@@ -237,6 +260,7 @@ button.pill:active{box-shadow:0 2px 8px rgba(0,0,0,.35)}
   </div>
   <div class="g"><button class="pad" id="bj">Jump</button></div>
 </div>
+<div id="learn" class="hide"><div id="lwrap"></div></div>
 <div id="titlescr" class="hide"><h1 class="tt"><span>Number</span><span>Quest</span><i class="tag">Cameron's</i></h1><div class="tm" id="tmenu" role="menu"></div><div class="tfoot">Made for Cameron · 2026</div></div>
 <div id="talk" class="hide" role="dialog"><div class="who" id="twho">Mumzy the Rainbow Mummy</div><p id="tp"></p><div class="row"><button class="go" id="tgo">Let's go!</button></div></div>
 <svg id="thief" class="hide" viewBox="0 0 84 84" aria-hidden="true"><path d="M20 40 C4 30 2 18 6 12 C12 22 16 24 24 30Z M64 40 C80 30 82 18 78 12 C72 22 68 24 60 30Z" fill="#4a1f70"/><circle cx="42" cy="46" r="24" fill="#8a3cc8"/><path d="M30 26 L24 8 L37 22Z M54 26 L60 8 L47 22Z" fill="#ffd23f"/><circle cx="34" cy="42" r="8" fill="#fff"/><circle cx="50" cy="42" r="8" fill="#fff"/><circle cx="36" cy="43" r="4" fill="#13243f"/><circle cx="52" cy="43" r="4" fill="#13243f"/><path d="M30 55 Q42 66 54 55Z" fill="#fff" stroke="#13243f" stroke-width="3" stroke-linejoin="round"/><path d="M60 60 l12 10 l-6 2z" fill="#e8413c"/></svg>
@@ -490,7 +514,7 @@ function mstep(s,t){
   if(tr.perc===3&&pos===0)mnote(t,tr.key-24+ch[0],e*6,'sine',.12,.05,false);
 }
 function musLoop(){if(!AC||MS.tr<0)return;const tr=MUS[MS.tr],e=60/tr.bpm/2;if(MS.next<AC.currentTime)MS.next=AC.currentTime+.05;while(MS.next<AC.currentTime+.25){try{mstep(MS.step,MS.next)}catch(x){}MS.next+=e;MS.step++}}
-function wantTrack(){return mode==='map'||mode==='title'?0:mode==='levels'?(MAP.w<8?MAP.w+1:17+(MAP.w-8)*2):L?(L.boss&&!L.over?(L.w<8?9+L.w:18+(L.w-8)*2):(L.w<8?L.w+1:17+(L.w-8)*2)):0}
+function wantTrack(){return mode==='map'||mode==='title'||mode==='learn'?0:mode==='levels'?(MAP.w<8?MAP.w+1:17+(MAP.w-8)*2):L?(L.boss&&!L.over?(L.w<8?9+L.w:18+(L.w-8)*2):(L.w<8?L.w+1:17+(L.w-8)*2)):0}
 function setMusic(){
   if(!AC||save.music===false){if(MS.bus&&AC)MS.bus.gain.setTargetAtTime(0,AC.currentTime,.3);MS.tr=save.music===false?-1:MS.tr;return}
   musBus();const want=wantTrack();
@@ -1406,6 +1430,7 @@ $('#bj').addEventListener('pointerdown',e=>{e.preventDefault();jbuf=.15;$('#bj')
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$('#bj').addEventListener(t,()=>$('#bj').classList.remove('on')));
 addEventListener('keydown',e=>{
   if(!ov.classList.contains('hide')){const n=+e.key;if(n>=1&&n<=4){const b=card.querySelector(`.ans button[data-k="${n}"]`);if(b)answer(b)}return}
+  if(mode==='learn'){if(e.key==='Escape'){if(LS)learnTopics();else{$('#learn').classList.add('hide');showTitle()}}return}
   if(mode==='title'){titleKey(e);return}
   if(TALK.on&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(TALK.i<TALK.full.length){TALK.i=TALK.full.length;$('#tp').textContent=TALK.full}else talkDone();return}
   if(mode==='play'){if(e.key==='ArrowLeft'||e.key==='a')keys.l=1;if(e.key==='ArrowRight'||e.key==='d')keys.r=1;if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){jbuf=.15;e.preventDefault()}}
@@ -1590,11 +1615,262 @@ function bossTalk(gt){const B=BOSSES[L.w],lines=BLINES[L.w],ln=lines[Math.floor(
   $('#twho').textContent=B.name;$('#tgo').textContent='Fight!';const t=$('#talk');t.classList.add('bosstalk');t.classList.remove('hide');$('#tp').textContent='';snd(110,.6,'sawtooth',.08,.5)}
 function bossGo(){if(!L||!TALK.gt)return;const gt=TALK.gt;TALK.gt=null;hideTalk();$('#talk').classList.remove('bosstalk');L.boss={gt,i:0,end:0};if(AC)setMusic();snd(160,.5,'sawtooth',.08,.6);bossCard()}
 
+/* ---------- Learning mode: animated lessons ---------- */
+const LW=800,LH=500;
+const ez=t=>t<=0?0:t>=1?1:1-(1-t)**3;
+const lp=(t0,d)=>ez((T-t0)/d);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const LINK='#2a2550',LBG='#f6f1e6';
+function lt(s,x,y,size,col='#f4ecd8',al='center',wt=800){txt(s,x,y,size,col,al,wt)}
+function fracT(n,d,x,y,sz,col='#ffd98a'){lt(String(n),x,y-sz*.18,sz,col);c.fillStyle=col;rr(x-sz*.45,y-sz*.02,sz*.9,sz*.1,sz*.05);c.fill();lt(String(d),x,y+sz*.86,sz,col)}
+function lshape(k,x,y,r){c.lineWidth=3;c.strokeStyle='#13243f';const C={circle:'#ff7a3d',square:'#2f9ee8',triangle:'#3cc46a',star:'#ffd23f',heart:'#e8413c'};c.fillStyle=C[k];c.beginPath();
+  if(k==='circle')c.arc(x,y,r,0,7);else if(k==='square')c.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);else if(k==='triangle'){c.moveTo(x,y-r);c.lineTo(x+r,y+r*.8);c.lineTo(x-r,y+r*.8);c.closePath()}
+  else if(k==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2)}c.closePath()}
+  else{c.moveTo(x,y+r*.8);c.bezierCurveTo(x-r*1.3,y-r*.1,x-r*.6,y-r*1.1,x,y-r*.4);c.bezierCurveTo(x+r*.6,y-r*1.1,x+r*1.3,y-r*.1,x,y+r*.8)}c.fill();c.stroke()}
+function lcoin(v,x,y,s=1){const C={5:[22,'#d9dde4','5¢'],10:[20,'#d9dde4','10¢'],25:[26,'#d9dde4','25¢'],100:[28,'#f2c14e','$1'],200:[30,'#e6e8ee','$2']},[r,f,t]=C[v];c.save();c.translate(x,y);c.scale(s,s);
+  c.fillStyle='rgba(0,0,0,.3)';ell(2,4,r,r);c.fillStyle=f;circ(0,0,r);if(v===200){c.fillStyle='#f2c14e';circ(0,0,r-9)}c.strokeStyle='#13243f';c.lineWidth=3;c.beginPath();c.arc(0,0,r,0,7);c.stroke();c.fillStyle='rgba(255,255,255,.5)';ell(-r*.35,-r*.4,r*.3,r*.15);lt(t,0,6,r>24?17:15,'#13243f');c.restore()}
+const cents2=n=>n<100?n+'¢':'$'+(n/100).toFixed(2);
+function stick(x,y,a=0,col='#e8b45a'){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;rr(-5,-46,10,92,5);c.fill();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(-3,-42,2,84);c.restore()}
+function bundle(x,y){for(let i=0;i<10;i++)stick(x-18+i*4,y,(i-4.5)*.02);c.fillStyle='#e8413c';c.fillRect(x-26,y-6,52,10)}
+function choc(x,y,w,h){c.fillStyle='#6a3a20';rr(x,y,w,h,4);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x+3,y+3,w-6,4);c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=2;c.strokeRect(x+.5,y+.5,w-1,h-1)}
+function lpanel(x,y,w,h){c.fillStyle='rgba(255,255,255,.06)';rr(x,y,w,h,18);c.fill();c.strokeStyle='rgba(159,245,230,.25)';c.lineWidth=2;c.stroke()}
+function lclock(cx,cy,R,mins){c.fillStyle='rgba(0,0,0,.3)';circ(cx+4,cy+8,R);c.fillStyle='#fff8e0';circ(cx,cy,R);c.strokeStyle='#13243f';c.lineWidth=8;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+  for(let i=0;i<60;i++){const a=i*Math.PI/30,r0=i%5?R-12:R-20;c.lineWidth=i%5?2:4;c.beginPath();c.moveTo(cx+r0*Math.sin(a),cy-r0*Math.cos(a));c.lineTo(cx+(R-5)*Math.sin(a),cy-(R-5)*Math.cos(a));c.stroke()}
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6,fs2=R>=120?30:16,rd=R>=120?R-42:R-24;lt(String(i),cx+rd*Math.sin(a),cy-rd*Math.cos(a)+fs2*.36,fs2,'#13243f');if(R>=120)lt(String((i%12)*5),cx+(R+22)*Math.sin(a),cy-(R+22)*Math.cos(a)+6,16,'#7cf5d0')}
+  const ma=mins%60/60*Math.PI*2,ha=(mins/60%12)/12*Math.PI*2;
+  c.lineCap='round';c.strokeStyle='#e8413c';c.lineWidth=12;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+R*.5*Math.sin(ha),cy-R*.5*Math.cos(ha));c.stroke();
+  c.strokeStyle='#2f7fe8';c.lineWidth=7;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+R*.8*Math.sin(ma),cy-R*.8*Math.cos(ma));c.stroke();c.lineCap='butt';c.fillStyle='#13243f';circ(cx,cy,10)}
+const hm=m=>{let h=Math.floor(m/60)%12;if(h===0)h=12;return h+':'+String(Math.floor(m%60)).padStart(2,'0')};
+const FRN={1:'one whole',2:'one half',3:'one third',4:'one fourth',5:'one fifth',6:'one sixth',7:'one seventh',8:'one eighth'};
+
+const LESSONS=[
+ {name:'Fractions',glyph:'½',col:'#ff7aa8',tag:'Smash the glass',steps:[
+  {t:'Smash the glass',init:()=>({d:1,pd:1,t0:-9}),
+   text:s=>s.d===1?'This window is <b>one whole</b> piece of glass. Tap <b>Smash it!</b> and watch it break into <b>equal pieces</b>.':`Crash! Now there are <b>${s.d} equal pieces</b>. Each piece is <b>${FRN[s.d]}</b>, written <b>1/${s.d}</b>. The bottom number tells how many pieces the whole broke into.`+(s.d===8?' See how every smash makes the pieces <b>smaller</b>? That is why <b>1/8 is smaller than 1/2</b>, even though 8 is bigger than 2!':''),
+   btns:s=>[[s.d<8?'Smash it!':'Fix the window',s.d<8?'smash':'fix']],
+   act(s,b){if(b==='smash'){s.pd=s.d;s.d*=2;s.t0=T;snd(140,.15,'square',.08,.4);for(let i=0;i<6;i++)snd(1800+i*400,.06,'triangle',.04,.5,.08+i*.04)}else{s.d=1;s.pd=1;s.t0=T;snd(500,.2,'sine',.06,1.6)}},
+   draw(s){const X=60,Y=60,W2=400,H2=340,p=lp(s.t0,.6),cols=s.d===8?4:s.d>=2?2:1,rows=s.d>=4?2:1;
+    c.fillStyle='#5a3a26';rr(X-18,Y-18,W2+36,H2+36,10);c.fill();c.fillStyle='#3a2416';c.fillRect(X-4,Y-4,W2+8,H2+8);
+    const gap=s.d>1?4+10*p:0,pw=(W2-gap*(cols-1))/cols,ph=(H2-gap*(rows-1))/rows;
+    for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const x=X+k*(pw+gap),y=Y+r*(ph+gap),hi=r===0&&k===0&&s.d>1;const g=c.createLinearGradient(x,y,x+pw,y+ph);g.addColorStop(0,hi?'rgba(255,210,120,.85)':'rgba(170,240,255,.55)');g.addColorStop(1,hi?'rgba(255,160,80,.7)':'rgba(90,180,220,.35)');c.fillStyle=g;c.fillRect(x,y,pw,ph);
+     c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=3;c.beginPath();c.moveTo(x+pw*.15,y+ph*.25);c.lineTo(x+pw*.3,y+ph*.1);c.moveTo(x+pw*.15,y+ph*.45);c.lineTo(x+pw*.45,y+ph*.12);c.stroke();
+     if(s.d>1)lt('1/'+s.d,x+pw/2,y+ph/2+12,Math.min(44,pw*.38),hi?'#5a2a08':'rgba(19,36,63,.6)')}
+    if(s.t0>0&&T-s.t0<1&&s.d>1){for(let i=0;i<24;i++){const a=hs(i,s.d)*6.28,v=120+hs(i,s.d+3)*260,t=T-s.t0;c.globalAlpha=Math.max(0,1-t);c.fillStyle='#c8f4ff';const x=X+W2/2+Math.cos(a)*v*t,y=Y+H2/2+Math.sin(a)*v*t+300*t*t;poly([x,y-6,x+5,y+4,x-5,y+3])}c.globalAlpha=1;
+     const sw=Math.min(1,(T-s.t0)/.25),ang=-1.2+sw*1.2;c.save();c.translate(X+W2/2+120,Y+H2/2-120);c.rotate(ang);c.fillStyle='#8a5a2b';rr(-6,0,12,130,5);c.fill();c.fillStyle='#8a95a8';rr(-40,-18,80,32,6);c.fill();c.restore();glow(X+W2/2,Y+H2/2,160,'#ffffff',.5*(1-sw*.6)*(1-Math.min(1,(T-s.t0)*2)))}
+    lpanel(510,90,250,300);if(s.d===1){lt('1',635,230,96,'#ffd98a');lt('whole',635,290,30)}else{fracT(1,s.d,635,210,86);lt(FRN[s.d],635,340,28);lt(`${s.d} pieces = 1 whole`,635,375,20,'#9ff5e6')}}},
+  {t:'Pizza party',init:()=>({d:4,n:0,t0:-9}),
+   text:s=>`This pizza is cut into <b>${s.d} equal slices</b>, so the <b>bottom number is ${s.d}</b>. `+(s.n?`You ate <b>${s.n}</b> ${s.n>1?'slices':'slice'}, so the <b>top number is ${s.n}</b>. You ate <b>${s.n}/${s.d}</b> of the pizza, and <b>${s.d-s.n}/${s.d}</b> is left.`:'Tap <b>Eat a slice</b> to start eating!')+(s.n===s.d?` ${s.d}/${s.d} is the <b>whole pizza</b>!`:''),
+   btns:s=>[[s.n<s.d?'Eat a slice':'New pizza',s.n<s.d?'eat':'new'],['More slices','more'],['Fewer slices','less']],
+   act(s,b){if(b==='eat'){s.n++;s.t0=T;snd(300,.12,'triangle',.07,.6);snd(240,.12,'triangle',.07,.6,.14)}else if(b==='new')s.n=0;else if(b==='more'){s.d=Math.min(8,s.d+1);s.n=0}else{s.d=Math.max(2,s.d-1);s.n=0}},
+   draw(s){const cx=260,cy=250,R=180;c.fillStyle='rgba(0,0,0,.3)';ell(cx,cy+16,R+30,R*.95);c.fillStyle='#e9e2d4';circ(cx,cy,R+24);c.fillStyle='#d4cbb8';circ(cx,cy,R+8);
+    for(let i=0;i<s.d;i++){const a0=-Math.PI/2+i*Math.PI*2/s.d,a1=a0+Math.PI*2/s.d,am=(a0+a1)/2;let off=0,al=1;if(i<s.n){if(i===s.n-1){const p=lp(s.t0,.7);off=p*260;al=1-p}else continue}
+     c.save();c.globalAlpha=al;c.translate(Math.cos(am)*off,Math.sin(am)*off-off*.3);c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,a0,a1);c.closePath();c.fillStyle='#e0a050';c.fill();c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R-16,a0,a1);c.closePath();c.fillStyle='#ffd36a';c.fill();
+     for(let j=0;j<3;j++){const aa=a0+(a1-a0)*(.25+.25*j),rr2=R*(.35+.4*hs(i*3+j,4));c.fillStyle='#c8362a';circ(cx+Math.cos(aa)*rr2,cy+Math.sin(aa)*rr2,Math.min(16,R*.09))}
+     c.strokeStyle='#8a5a2b';c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R,a0,a1);c.closePath();c.stroke();c.restore()}
+    lpanel(510,80,250,320);fracT(s.n,s.d,635,180,80);lt('eaten',635,300,26);lt(`${s.d-s.n}/${s.d} left`,635,350,26,'#9ff5e6')}},
+  {t:'Which piece is bigger?',init:()=>({k:0,t0:T}),
+   text:s=>{const[a,b]=[[2,4],[3,6],[2,3],[4,8],[3,4]][s.k];return `Two chocolate bars, the <b>same size</b>. The top one is cut into <b>${a}</b> pieces, so one piece is <b>1/${a}</b>. The bottom one is cut into <b>${b}</b> pieces, so one piece is <b>1/${b}</b>. More pieces means <b>smaller</b> pieces, so <b>1/${a} is bigger than 1/${b}</b>.`},
+   btns:()=>[['Try another pair','next']],act(s){s.k=(s.k+1)%5;s.t0=T;snd(520,.1,'triangle',.06)},
+   draw(s){const[a,b]=[[2,4],[3,6],[2,3],[4,8],[3,4]][s.k],p=lp(s.t0,.8),X=70,W2=520;
+    [[a,80],[b,280]].forEach(([d,y],j)=>{const pw=W2/d;for(let i=0;i<d;i++){const hi=i===0,dy=hi?-14*p:0;c.fillStyle=hi?'#8a4a26':'#5a2e18';rr(X+i*pw+2,y+dy,pw-4,110,6);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(X+i*pw+6,y+dy+6,pw-12,8);if(hi){c.strokeStyle='#ffd98a';c.lineWidth=4;rr(X+i*pw+2,y+dy,pw-4,110,6);c.stroke();lt('1/'+d,X+pw/2,y+dy+70,Math.min(40,pw*.4),'#ffd98a')}}});
+    c.fillStyle='rgba(255,217,138,'+(.35*p)+')';c.fillRect(X+W2/a,60,3,350);lpanel(620,110,150,260);fracT(1,a,695,170,52);lt('is bigger',695,265,22,'#7cf5d0');lt('than',695,292,18);lt('1/'+b,695,335,36,'#ffd98a')}}]},
+ {name:'Multiplication',glyph:'×',col:'#ffb45c',tag:'Egg cartons',steps:[
+  {t:'Groups of eggs',init:()=>({g:3,e:4,t0:T}),
+   text:s=>`There are <b>${s.g} cartons</b> with <b>${s.e} eggs</b> in each. That is <b>${s.g} groups of ${s.e}</b>, and we write it <b>${s.g} × ${s.e}</b>. Skip count by ${s.e}: ${Array.from({length:s.g},(_,i)=>s.e*(i+1)).join(', ')}. So <b>${s.g} × ${s.e} = ${s.g*s.e}</b> eggs!`,
+   btns:()=>[['Add a carton','g+'],['Take one away','g-'],['More eggs','e+'],['Fewer eggs','e-']],
+   act(s,b){if(b==='g+')s.g=Math.min(6,s.g+1);if(b==='g-')s.g=Math.max(1,s.g-1);if(b==='e+')s.e=Math.min(6,s.e+1);if(b==='e-')s.e=Math.max(1,s.e-1);s.t0=T;snd(600,.08,'triangle',.06)},
+   draw(s){const cw=Math.min(118,700/s.g-12),x0=400-(s.g*(cw+12)-12)/2;lt(`${s.g} × ${s.e} = ${s.g*s.e}`,400,70,54,'#ffd98a');
+    for(let i=0;i<s.g;i++){const x=x0+i*(cw+12),y=190;c.fillStyle='#b8a07a';rr(x,y,cw,150,12);c.fill();c.fillStyle='#9a8460';rr(x,y,cw,22,10);c.fill();
+     const cols=Math.min(3,s.e),rows=Math.ceil(s.e/3),cu=Math.min(cw/cols,110/rows);for(let j=0;j<s.e;j++){const cx=x+cw/2+((j%3)-(cols-1)/2)*cu,cy=y+40+cu/2+Math.floor(j/3)*cu,dl=(i*s.e+j)*.06,p=lp(s.t0+dl,.4);
+      c.fillStyle='#8a7450';ell(cx,cy+cu*.2,cu*.36,cu*.18);c.fillStyle='#fff6e6';ell(cx,cy-(1-p)*160,cu*.28,cu*.36);c.fillStyle='rgba(255,255,255,.7)';ell(cx-cu*.08,cy-(1-p)*160-cu*.12,cu*.07,cu*.1)}
+     const pn=lp(s.t0+(i+1)*s.e*.06,.3);c.globalAlpha=pn;lt(String(s.e*(i+1)),x+cw/2,385,34,'#7cf5d0');c.globalAlpha=1}
+    lt('skip count',400,430,20,'rgba(244,236,216,.6)')}},
+  {t:'Turn it around',init:()=>({r:3,k:5,rot:0,t0:-9}),
+   text:s=>{const[a,b]=s.rot?[s.k,s.r]:[s.r,s.k];return `This cinema has <b>${a} rows</b> with <b>${b} seats</b> in each row: <b>${a} × ${b} = ${a*b}</b> seats. Tap <b>Turn it around</b>. Now it is ${b} rows of ${a}, and there are still <b>${a*b} seats</b>! You can multiply in <b>any order</b>: ${a} × ${b} = ${b} × ${a}.`},
+   btns:()=>[['Turn it around','rot'],['Add a row','r+'],['Remove a row','r-']],
+   act(s,b){if(b==='rot'){s.rot^=1;s.t0=T;snd(400,.3,'sine',.06,1.8)}else{if(s.rot){s.rot=0;s.t0=-9}if(b==='r+')s.r=Math.min(6,s.r+1);else s.r=Math.max(1,s.r-1)}},
+   draw(s){const p=lp(s.t0,.9),u=64,t=s.rot?p:1-p,[a,b]=s.rot?[s.k,s.r]:[s.r,s.k];c.fillStyle='#2a1e3c';rr(160,20,480,26,8);c.fill();lt('SCREEN',400,40,18,'#9ff5e6');glow(400,40,200,'#9ff5e6',.18);
+    const CL=['#ffd23f','#ff8aa8','#7cf5ff','#ffb45c','#9ff5a0'];
+    for(let i=0;i<s.r;i++)for(let j=0;j<s.k;j++){const x1=400+(j-(s.k-1)/2)*u,y1=250+(i-(s.r-1)/2)*u,x2=400+(i-(s.r-1)/2)*u,y2=250+(j-(s.k-1)/2)*u,x=lerp(x1,x2,t),y=lerp(y1,y2,t);
+     c.fillStyle='#a8322e';rr(x-20,y-14,40,32,8);c.fill();c.fillStyle='#c84a40';rr(x-16,y-22,32,16,6);c.fill();c.fillStyle=CL[(i*7+j*3)%5];circ(x,y-26,10)}
+    lt(`${a} × ${b} = ${a*b}`,400,480,40,'#ffd98a')}}]},
+ {name:'Division',glyph:'÷',col:'#5fd6a0',tag:'Sharing cookies',steps:[
+  {t:'Share the cookies',init:()=>({n:12,k:3,t0:-9,done:0}),
+   text:s=>{const q=Math.floor(s.n/s.k),r=s.n%s.k;return s.t0<0?`There are <b>${s.n} cookies</b> and <b>${s.k} friends</b>. Tap <b>Share them!</b> to deal the cookies out one at a time, like dealing cards.`:s.done?`Each friend gets <b>${q} cookies</b>. So <b>${s.n} ÷ ${s.k} = ${q}</b>`+(r?`, with <b>${r} left over</b> in the jar. The left over part is called the <b>remainder</b>.`:'. Fair and square, nothing left over!'):'Dealing them out...'},
+   btns:()=>[['Share them!','go'],['More cookies','n+'],['Fewer cookies','n-'],['More friends','k+'],['Fewer friends','k-']],
+   act(s,b){if(b==='go'){s.t0=T;s.done=0}else{s.t0=-9;s.done=0;if(b==='n+')s.n=Math.min(20,s.n+1);if(b==='n-')s.n=Math.max(2,s.n-1);if(b==='k+')s.k=Math.min(5,s.k+1);if(b==='k-')s.k=Math.max(2,s.k-1)}},
+   draw(s){const dl=.3,q=Math.floor(s.n/s.k),deal=q*s.k,pw=Math.min(150,720/s.k),FC=['#ffd23f','#ff8aa8','#7cf5ff','#9ff5a0','#ffb45c'];
+    c.fillStyle='rgba(180,230,255,.18)';rr(300,30,200,150,30);c.fill();c.strokeStyle='rgba(180,230,255,.5)';c.lineWidth=3;c.stroke();c.fillStyle='#8a5a2b';rr(310,20,180,18,8);c.fill();
+    for(let i=0;i<s.k;i++){const x=400+(i-(s.k-1)/2)*pw;c.fillStyle='#e9e2d4';ell(x,420,pw*.42,24);c.fillStyle=FC[i];circ(x,300,30);c.fillStyle='#13243f';circ(x-10,296,4);circ(x+10,296,4);c.strokeStyle='#13243f';c.lineWidth=3;c.beginPath();c.arc(x,304,10,.2,Math.PI-.2);c.stroke()}
+    let landed=0;for(let i=0;i<s.n;i++){const jx=330+(i%6)*28,jy=150-Math.floor(i/6)*26;let x=jx,y=jy;if(s.t0>0&&i<deal){const p=lp(s.t0+i*dl,.35);const pl=i%s.k,sl=Math.floor(i/s.k),tx=400+(pl-(s.k-1)/2)*pw+((sl%4)-1.5)*20,ty=414-Math.floor(sl/4)*14;x=lerp(jx,tx,p);y=lerp(jy,ty,p)-Math.sin(p*Math.PI)*90;if(p>=1)landed++}
+     c.fillStyle='#c8873a';circ(x,y,13);c.fillStyle='#5a2e18';circ(x-4,y-3,2.5);circ(x+4,y+3,2.5);circ(x+3,y-5,2)}
+    if(s.t0>0&&landed>=deal&&!s.done){s.done=1;lRender();snd(700,.2,'triangle',.07,1.4)}
+    if(s.done){for(let i=0;i<s.k;i++)lt(String(q),400+(i-(s.k-1)/2)*pw,480,30,'#ffd98a');lt(`${s.n} ÷ ${s.k} = ${q}${s.n%s.k?' R'+s.n%s.k:''}`,640,110,40,'#ffd98a')}}},
+  {t:'Division undoes times',init:()=>({k:3,q:4,t0:T}),
+   text:s=>`Here are <b>${s.k*s.q} cookies</b> on a tray in <b>${s.k} rows of ${s.q}</b>. ${s.k} × ${s.q} = ${s.k*s.q}. If ${s.k} friends each take a row, each gets <b>${s.q}</b>. So <b>${s.k*s.q} ÷ ${s.k} = ${s.q}</b>. Division <b>undoes</b> multiplication. Use your times facts to divide!`,
+   btns:()=>[['New tray','new']],act(s){s.k=R(2,5);s.q=R(2,6);s.t0=T;snd(520,.1,'triangle',.06)},
+   draw(s){const u=56,X=280-(s.q*u)/2,Y=250-(s.k*u)/2,hi=Math.floor((T-s.t0)/.8)%(s.k+1);c.fillStyle='#8a95a8';rr(X-20,Y-20,s.q*u+40,s.k*u+40,14);c.fill();c.fillStyle='#b8c2d2';rr(X-12,Y-12,s.q*u+24,s.k*u+24,10);c.fill();
+    for(let i=0;i<s.k;i++){if(i===hi){c.fillStyle='rgba(255,217,138,.35)';rr(X-8,Y+i*u+2,s.q*u+16,u-4,10);c.fill()}for(let j=0;j<s.q;j++){const x=X+j*u+u/2,y=Y+i*u+u/2,p=lp(s.t0+(i*s.q+j)*.04,.3);c.fillStyle='#c8873a';circ(x,y,20*p);c.fillStyle='#5a2e18';circ(x-6,y-4,3*p);circ(x+6,y+5,3*p)}}
+    lpanel(540,110,230,280);lt(`${s.k} × ${s.q} = ${s.k*s.q}`,655,200,38,'#9ff5e6');lt('so',655,255,22);lt(`${s.k*s.q} ÷ ${s.k} = ${s.q}`,655,320,38,'#ffd98a')}}]},
+ {name:'Adding big numbers',glyph:'+',col:'#7cf5ff',tag:'Bundle the sticks',steps:[
+  {t:'Ten sticks make a bundle',init:()=>({n:7,t0:-9,bt:-9}),
+   text:s=>`We have <b>${Math.floor(s.n/10)} ${Math.floor(s.n/10)===1?'bundle':'bundles'} of ten</b> and <b>${s.n%10} loose ${s.n%10===1?'stick':'sticks'}</b>. That makes <b>${s.n}</b>. When you get to <b>10 loose sticks</b>, wrap them in a rubber band to make <b>one bundle of ten</b>. That is what <b>carrying</b> means!`,
+   btns:()=>[['Add a stick','one'],['Add 10 sticks','ten'],['Start over','zero']],
+   act(s,b){if(b==='one'){if(s.n>=99)return;s.n++;s.t0=T;if(s.n%10===0){s.bt=T;snd(400,.3,'triangle',.08,2)}else snd(800,.06,'triangle',.05)}else if(b==='ten'){if(s.n<90){s.n+=10;s.t0=T;snd(500,.15,'triangle',.06,1.5)}}else{s.n=0;s.bt=-9}},
+   draw(s){const tn=Math.floor(s.n/10),on=s.n%10,bp=lp(s.bt,1.2);lpanel(40,40,340,320);lpanel(420,40,340,320);lt('TENS',210,80,26,'#ffd98a');lt('ONES',590,80,26,'#9ff5e6');
+    for(let i=0;i<tn;i++){let x=110+(i%5)*55,y=180+Math.floor(i/5)*120;if(i===tn-1&&on===0&&bp<1){const p2=Math.max(0,(bp-.45)/.55);x=lerp(590,x,ez(p2));if(bp<.45){const g=bp/.45;for(let j=0;j<10;j++)stick(lerp(470+j*28,572+j*4,ez(g)),lerp(200,180,g),0);continue}}bundle(x,y)}
+    for(let i=0;i<on;i++){const last=i===on-1,p=last?lp(s.t0,.3):1;stick(470+i*28,200-(1-p)*80,0)}
+    c.fillStyle=LBG;rr(250,380,300,100,16);c.fill();lt(String(tn),330,460,72,'#c2361f');lt(String(on),470,460,72,'#1f6a8a');c.fillStyle='rgba(42,37,80,.2)';c.fillRect(399,392,2,76)}},
+  {t:'Carry the ten',init:()=>({k:0,ph:0,t0:T}),
+   text:s=>{const[a,b]=[[27,15],[38,24],[46,37],[19,26]][s.k],o=a%10+b%10;return [`Let's add <b>${a} + ${b}</b>. Here they are as bundles and sticks. Tap <b>Next step</b>.`,`First add the <b>ones</b>: ${a%10} + ${b%10} = <b>${o} sticks</b>. That's more than 9!`,`Wrap 10 of them into a bundle. <b>Carry</b> that bundle over to the tens. Now there are <b>${o-10} ones</b> left.`,`Now add the <b>tens</b>: ${Math.floor(a/10)} + ${Math.floor(b/10)} + the <b>1 we carried</b> = <b>${Math.floor((a+b)/10)} tens</b>.`,`So <b>${a} + ${b} = ${a+b}</b>! Carrying is just bundling 10 ones into 1 ten.`][s.ph]},
+   btns:s=>[[s.ph<4?'Next step':'Another one',s.ph<4?'next':'new']],act(s,b){if(b==='next')s.ph++;else{s.k=(s.k+1)%4;s.ph=0}s.t0=T;snd(560,.1,'triangle',.06)},
+   draw(s){const[a,b]=[[27,15],[38,24],[46,37],[19,26]][s.k],p=lp(s.t0,.7),ta=Math.floor(a/10),tb=Math.floor(b/10),oa=a%10,ob=b%10,o=oa+ob;lt(`${a} + ${b}`,400,52,44,'#ffd98a');
+    if(s.ph===0){[[ta,oa,150],[tb,ob,310]].forEach(([t,on,y])=>{for(let i=0;i<t;i++)bundle(80+i*60,y);for(let i=0;i<on;i++)stick(420+i*34,y,0)})}
+    else{const carried=s.ph>=2,ones=carried?o-10:o;for(let i=0;i<ta+tb;i++)bundle(80+i*60,230);
+     if(carried){const x=lerp(560,80+(ta+tb)*60,ez(s.ph===2?p:1));bundle(x,230-(s.ph===2?Math.sin(p*Math.PI)*90:0));if(s.ph===2)lt('carry 1',x,120,24,'#ff8aa8')}
+     for(let i=0;i<ones;i++)stick(420+(i+(carried?0:0))*30,230,0);if(!carried)for(let i=0;i<10;i++){c.strokeStyle='rgba(255,138,168,'+(.4+.4*Math.sin(T*6))+')';c.lineWidth=3;rr(405,170,10*30,120,12);c.stroke();break}
+     if(s.ph>=3){const ans=a+b;c.fillStyle=LBG;rr(280,350,240,110,16);c.fill();lt(String(Math.floor(ans/10)),350,435,70,'#c2361f');lt(String(ans%10),450,435,70,'#1f6a8a');lt('tens',350,370,16,'#5d5672');lt('ones',450,370,16,'#5d5672')}}}}]},
+ {name:'Subtracting',glyph:'−',col:'#a66cff',tag:'Break a chocolate bar',steps:[
+  {t:'Break a ten',init:()=>({k:0,ph:0,t0:T}),
+   text:s=>{const[a,b]=[[42,17],[53,28],[31,14],[60,25]][s.k];return [`Let's do <b>${a} − ${b}</b>. Each chocolate bar has <b>10 squares</b>. We have <b>${Math.floor(a/10)} bars</b> and <b>${a%10} loose squares</b>.`,`We need to take away <b>${b%10} squares</b>, but we only have <b>${a%10}</b>. Not enough! So we <b>break one bar</b> into 10 squares. That's <b>borrowing</b>.`,`Now we have <b>${a%10+10} squares</b>. Eat ${b%10} of them: ${a%10+10} − ${b%10} = <b>${a%10+10-b%10}</b>. Yum!`,`Now take away <b>${Math.floor(b/10)} ${Math.floor(b/10)===1?'bar':'bars'}</b>. ${Math.floor(a/10)-1} − ${Math.floor(b/10)} = <b>${Math.floor(a/10)-1-Math.floor(b/10)}</b>.`,`What's left is <b>${a-b}</b>. So <b>${a} − ${b} = ${a-b}</b>!`][s.ph]},
+   btns:s=>[[s.ph<4?'Next step':'Another one',s.ph<4?'next':'new']],act(s,b){if(b==='next')s.ph++;else{s.k=(s.k+1)%4;s.ph=0}s.t0=T;snd(s.ph===1?200:560,.12,s.ph===1?'square':'triangle',.06)},
+   draw(s){const[a,b]=[[42,17],[53,28],[31,14],[60,25]][s.k],p=lp(s.t0,.8),bars0=Math.floor(a/10),sq0=a%10,tb=Math.floor(b/10),ob=b%10;lt(`${a} − ${b}`,400,52,44,'#ffd98a');
+    const bars=s.ph>=1?bars0-1:bars0,gone=s.ph>=4?tb:s.ph===3?tb:0;
+    for(let i=0;i<bars;i++){const leaving=i>=bars-gone;const a2=leaving?(s.ph===3?1-p:0):1;if(a2<=0)continue;c.globalAlpha=a2;choc(60+i*58,100+(leaving&&s.ph===3?-p*60:0),44,250);for(let j=1;j<10;j++){c.fillStyle='rgba(0,0,0,.25)';c.fillRect(62+i*58,100+j*25,40,2)}c.globalAlpha=1}
+    let sq=s.ph>=1?sq0+10:sq0;for(let i=0;i<sq;i++){const col=i%5,row=Math.floor(i/5);let x=430+col*52,y=110+row*52,al=1;const fresh=i>=sq0&&s.ph===1;if(fresh){const sp=p;x=lerp(60+bars*58+22,x,sp);y=lerp(225,y,sp)}
+     const eaten=s.ph>=2&&i>=sq-ob;if(eaten){if(s.ph===2){al=1-p;y-=p*40}else continue}c.globalAlpha=al;choc(x-22,y-22,44,44);c.globalAlpha=1}
+    if(s.ph===1){c.globalAlpha=1-p;choc(60+bars*58,100,44,250);c.globalAlpha=1;glow(60+bars*58+22,225,120,'#ffd98a',.5*(1-p))}
+    if(s.ph>=4){c.fillStyle=LBG;rr(300,390,200,90,16);c.fill();lt(String(a-b),400,465,70,'#2a2550')}}}]},
+ {name:'Telling time',glyph:'◷',col:'#7ce8ff',tag:'Fast hand, slow hand',steps:[
+  {t:'Two hands',init:()=>({m:180,f:180,t0:-9}),
+   text:s=>{const m=Math.round(s.m)%60;return `The <b style="color:#2f7fe8">long blue hand</b> is the fast one. It shows <b>minutes</b>, and each number means <b>5 minutes</b> (count 5, 10, 15...). The <b style="color:#c2361f">short red hand</b> is slow, like a turtle. It shows the <b>hour</b>. Right now it is <b>${hm(s.m)}</b>`+(m===0?', which we say as "o\'clock".':m===30?', which is also called half past.':m===15?', which is also called quarter past.':'.')},
+   btns:()=>[['+ 5 minutes','5'],['+ 15 minutes','15'],['+ 1 hour','60'],['Back 5 minutes','-5']],
+   act(s,b){s.f=s.m;s.m=Math.max(0,s.m+(+b));s.t0=T;snd(900,.05,'square',.04)},
+   draw(s){const p=lp(s.t0,.6),m=lerp(s.f,s.m,p);lclock(270,255,200,m);lpanel(540,140,220,200);lt(hm(m),650,265,64,'#ffd98a');lt('digital clock',650,310,18,'rgba(244,236,216,.6)')}},
+  {t:'How much time passed?',init:()=>({k:0,ph:0,t0:T}),
+   text:s=>{const[h,m,d]=[[3,40,35],[1,50,25],[9,15,50],[11,45,30]][s.k],st=h*60+m,to=(h+1)*60-st;return [`The movie starts at <b>${hm(st)}</b> and lasts <b>${d} minutes</b>. When does it end? Let's jump along the time line.`,`First jump to the next o'clock: from ${hm(st)} to <b>${hm(st+to)}</b> is <b>${to} minutes</b>.`,`We still need ${d} − ${to} = <b>${d-to} more minutes</b>. ${hm(st+to)} + ${d-to} minutes = <b>${hm(st+d)}</b>. The movie ends at <b>${hm(st+d)}</b>!`][Math.min(s.ph,2)]},
+   btns:s=>[[s.ph<2?'Jump!':'Another one',s.ph<2?'next':'new']],act(s,b){if(b==='next')s.ph++;else{s.k=(s.k+1)%4;s.ph=0}s.t0=T;snd(620,.12,'triangle',.06,1.4)},
+   draw(s){const[h,m,d]=[[3,40,35],[1,50,25],[9,15,50],[11,45,30]][s.k],st=h*60+m,to=(h+1)*60-st,x0=80,x1=720,sc=(x1-x0)/70,p=lp(s.t0,.8);
+    c.strokeStyle='#f4ecd8';c.lineWidth=5;c.beginPath();c.moveTo(x0,330);c.lineTo(x1,330);c.stroke();for(let i=0;i<=70;i+=5){const x=x0+i*sc;c.lineWidth=i%10?2:4;c.beginPath();c.moveTo(x,i%10?320:314);c.lineTo(x,i%10?340:346);c.stroke()}
+    lt(hm(st),x0,380,26,'#ffd98a');lt(hm(st+to),x0+to*sc,380,26,'#9ff5e6');
+    const hop=(a,b,lab,q)=>{const xa=x0+a*sc,xb=x0+b*sc,mx=(xa+xb)/2,hh=Math.min(160,(xb-xa)*.7);c.strokeStyle='#ff8aa8';c.lineWidth=5;c.beginPath();for(let i=0;i<=30*q;i++){const t=i/30;c.lineTo(lerp(xa,xb,t),330-Math.sin(t*Math.PI)*hh)}c.stroke();if(q>=1)pillTxt(lab,mx,330-hh-18,24,'#ff8aa8','#13243f')};
+    if(s.ph>=1)hop(0,to,'+'+to+' min',s.ph===1?p:1);if(s.ph>=2){hop(to,d,'+'+(d-to)+' min',p);if(p>=1)lt(hm(st+d),x0+d*sc,380,26,'#ffd98a')}
+    lclock(660,130,90,s.ph>=2?st+d*p:s.ph>=1?st+to*p:st)}}]},
+ {name:'Area and perimeter',glyph:'▦',col:'#9ff5a0',tag:'Fences and tiles',steps:[
+  {t:'Fence and tiles',init:()=>({w:5,h:3,md:'',t0:-9}),
+   text:s=>s.md==='p'?`<b>Perimeter</b> is the distance <b>all the way around</b>, like a fence around a garden. The ladybug walks ${s.w} + ${s.h} + ${s.w} + ${s.h} = <b>${2*(s.w+s.h)} metres</b> of fence.`:s.md==='a'?`<b>Area</b> is how much space is <b>inside</b>, like floor tiles. There are <b>${s.h} rows</b> of <b>${s.w} tiles</b>: ${s.h} × ${s.w} = <b>${s.w*s.h} square metres</b>.`:`This garden is <b>${s.w} metres long</b> and <b>${s.h} metres wide</b>. Tap <b>Walk the fence</b> to find the perimeter, or <b>Tile the floor</b> to find the area.`,
+   btns:()=>[['Walk the fence','p'],['Tile the floor','a'],['Longer','w+'],['Shorter','w-'],['Wider','h+'],['Narrower','h-']],
+   act(s,b){if(b==='p'||b==='a'){s.md=b;s.t0=T;snd(500,.1,'triangle',.06)}else{s.md='';if(b==='w+')s.w=Math.min(9,s.w+1);if(b==='w-')s.w=Math.max(2,s.w-1);if(b==='h+')s.h=Math.min(5,s.h+1);if(b==='h-')s.h=Math.max(1,s.h-1)}},
+   draw(s){const u=Math.min(70,620/s.w,330/s.h),X=400-s.w*u/2,Y=250-s.h*u/2;c.fillStyle='#2e6a3a';c.fillRect(X,Y,s.w*u,s.h*u);
+    for(let i=0;i<40;i++){c.fillStyle='rgba(120,220,120,.35)';const x=X+hs(i,7)*s.w*u,y=Y+hs(i,8)*s.h*u;poly([x,y,x+3,y-9,x+6,y])}
+    for(let i=0;i<=s.w;i++){lt(i?String(i):'',X+i*u,Y+s.h*u+34,16,'rgba(244,236,216,.6)')}
+    if(s.md==='a'){let k=0;for(let r=0;r<s.h;r++)for(let j=0;j<s.w;j++){k++;const p=lp(s.t0+k*.09,.25);if(p<=0)continue;c.globalAlpha=p;c.fillStyle=(r+j)%2?'#e8d6b0':'#f6e8c8';c.fillRect(X+j*u+2,Y+r*u+2-(1-p)*30,u-4,u-4);lt(String(k),X+j*u+u/2,Y+r*u+u/2+8,Math.min(26,u*.4),'#5a3a26');c.globalAlpha=1}}
+    const per=2*(s.w+s.h),pts=[];for(let i=0;i<s.w;i++)pts.push([X+i*u,Y]);for(let i=0;i<s.h;i++)pts.push([X+s.w*u,Y+i*u]);for(let i=0;i<s.w;i++)pts.push([X+(s.w-i)*u,Y+s.h*u]);for(let i=0;i<s.h;i++)pts.push([X,Y+(s.h-i)*u]);pts.push([X,Y]);
+    c.strokeStyle='#8a5a2b';c.lineWidth=6;c.strokeRect(X,Y,s.w*u,s.h*u);
+    if(s.md==='p'){const prog=Math.min(per,(T-s.t0)*2.2),k=Math.floor(prog),f=prog-k;c.strokeStyle='#ffd23f';c.lineWidth=8;c.beginPath();c.moveTo(X,Y);for(let i=1;i<=k;i++)c.lineTo(...pts[i]);const a=pts[k],b2=pts[Math.min(per,k+1)];const bx=lerp(a[0],b2[0],f),by=lerp(a[1],b2[1],f);c.lineTo(bx,by);c.stroke();
+     for(let i=1;i<=k;i++){const q=pts[i],m2=[(pts[i-1][0]+q[0])/2,(pts[i-1][1]+q[1])/2];pillTxt(String(i),m2[0],m2[1]+8,18,'#ffd23f','#13243f')}
+     c.fillStyle='#e8413c';circ(bx,by,13);c.fillStyle='#13243f';circ(bx,by-9,6);circ(bx-4,by+2,2.5);circ(bx+4,by+4,2.5)}
+    lt(s.md==='p'?'Perimeter = '+Math.min(per,Math.floor((T-s.t0)*2.2))+' m':s.md==='a'?'Area = '+Math.min(s.w*s.h,Math.max(0,Math.floor((T-s.t0)/.09)))+' square m':`${s.w} m × ${s.h} m garden`,400,Y-24,32,'#ffd98a')}}]},
+ {name:'Rounding and place value',glyph:'≈',col:'#ffd23f',tag:'Roll down the hill',steps:[
+  {t:'Roll down the hill',init:()=>({n:47,t0:-9}),
+   text:s=>{const lo=Math.floor(s.n/10)*10,hi=lo+10,o=s.n%10;return `<b>${s.n}</b> lives on a hill between <b>${lo}</b> and <b>${hi}</b>. The top of the hill is <b>${lo+5}</b>. `+(o===0?`${s.n} is already a ten, so it stays put!`:o>=5?`${s.n} is ${o===5?'right on the top. The rule is that 5 rolls <b>up</b>':'past the top'}, so it rolls to <b>${hi}</b>. ${s.n} rounded to the nearest ten is <b>${hi}</b>.`:`${s.n} has not reached the top, so it rolls back to <b>${lo}</b>. ${s.n} rounded to the nearest ten is <b>${lo}</b>.`)},
+   btns:()=>[['Roll!','go'],['− 1','-'],['+ 1','+'],['New number','new']],
+   act(s,b){if(b==='go'){s.t0=T;snd(300,.5,'sine',.06,2)}else{s.t0=-9;if(b==='-')s.n=Math.max(11,s.n-1);if(b==='+')s.n=Math.min(98,s.n+1);if(b==='new')s.n=R(12,97)}},
+   draw(s){const lo=Math.floor(s.n/10)*10,X0=90,X1=710,hx=v=>X0+(v-lo)/10*(X1-X0),hy=v=>390-Math.sin((v-lo)/10*Math.PI)*190;
+    c.fillStyle='#2e5a3a';c.beginPath();c.moveTo(X0-40,420);for(let i=0;i<=40;i++){const v=lo+i/4;c.lineTo(hx(v),hy(v))}c.lineTo(X1+40,420);c.closePath();c.fill();c.strokeStyle='#7ae8a8';c.lineWidth=4;c.beginPath();for(let i=0;i<=40;i++){const v=lo+i/4;c.lineTo(hx(v),hy(v))}c.stroke();
+    for(let v=lo;v<=lo+10;v++){const x=hx(v),y=hy(v);c.fillStyle=v===lo||v===lo+10?'#ffd98a':'#f4ecd8';circ(x,y,v%5?4:7);lt(String(v),x,y+(v===lo+5?-26:34),v%5?18:26,v%5?'rgba(244,236,216,.7)':'#ffd98a')}
+    const o=s.n%10,tg=o===0?s.n:o>=5?lo+10:lo,p=lp(s.t0,1.4),v=s.t0>0?lerp(s.n,tg,p):s.n,bx=hx(v),by=hy(v)-22;c.fillStyle='#ff7a3d';circ(bx,by,22);c.fillStyle='rgba(255,255,255,.4)';circ(bx-7,by-7,7);lt(String(s.n),bx,by+7,20,'#13243f');
+    if(s.t0>0&&p>=1)pillTxt(`${s.n} → ${tg}`,400,70,36,'#ffd98a','#13243f')}},
+  {t:'What is each digit worth?',init:()=>({n:3482,t0:-9}),
+   text:s=>{const d=String(s.n).split('').map(Number);return `In <b>${s.n.toLocaleString('en-US')}</b>, each digit lives in a different house. The ${d[0]} is in the <b>thousands</b> house, so it is worth <b>${(d[0]*1000).toLocaleString('en-US')}</b>. Each house is worth <b>10 times</b> the house to its right. ${s.n.toLocaleString('en-US')} = ${(d[0]*1000).toLocaleString('en-US')} + ${d[1]*100} + ${d[2]*10} + ${d[3]}.`},
+   btns:()=>[['Break it apart','go'],['New number','new']],act(s,b){if(b==='go'){s.t0=T;snd(500,.2,'triangle',.06,1.6)}else{s.n=R(1111,9899);s.t0=-9}},
+   draw(s){const d=String(s.n).split('').map(Number),p=lp(s.t0,1),N=['Thousands','Hundreds','Tens','Ones'],CL=['#ff8aa8','#ffd23f','#7cf5ff','#9ff5a0'];
+    for(let i=0;i<4;i++){const x=130+i*180;c.fillStyle=ha(CL[i],.18);poly([x-70,150,x,96,x+70,150]);c.fillRect(x-62,150,124,110);lt(N[i],x,130,16,CL[i]);lt(String(d[i]),x,240,80,'#f4ecd8');
+     const val=d[i]*10**(3-i),y=lerp(240,380,p);if(s.t0>0){c.globalAlpha=p;lt(val.toLocaleString('en-US'),x,y+60,40,CL[i]);if(i<3)lt('+',x+90,y+58,36,'#f4ecd8');c.globalAlpha=1}}}}]},
+ {name:'Money',glyph:'¢',col:'#f2c14e',tag:'Coins and change',steps:[
+  {t:'Count the coins',init:()=>({cs:[25,10,25,5,100,10],t0:T}),
+   text:s=>{const cs=[...s.cs].sort((a,b)=>b-a),t=cs.reduce((a,b)=>a+b,0);let run=0;return `Line the coins up from <b>biggest to smallest</b>, then <b>count on</b>: ${cs.map(v=>cents2(run+=v)).join(', ')}. That's <b>${cents2(t)}</b>! 100 cents make <b>1 dollar</b>.`},
+   btns:()=>[['New coins','new']],act(s){s.cs=Array.from({length:R(3,7)},()=>P([5,10,25,25,100,200]));s.t0=T;snd(1100,.08,'square',.04,1.5)},
+   draw(s){const cs=[...s.cs].sort((a,b)=>b-a);let run=0;cs.forEach((v,i)=>{const p=lp(s.t0+i*.5,.45),x=lerp(120+hs(i,3)*560,100+i*96,p),y=lerp(140+hs(i,4)*60,300,p);lcoin(v,x,y,1.4);if(p>=1){run+=v;pillTxt(cents2(run),100+i*96,390,22,'#ffd98a','#13243f');if(T-(s.t0+i*.5+.45)<.05)snd(1200,.05,'square',.03)}});
+    lt('Count on, biggest first',400,80,30,'#9ff5e6')}},
+  {t:'Count up for change',init:()=>({k:0,ph:0,t0:T}),
+   text:s=>{const[pr,pd]=[[345,500],[180,500],[725,1000],[60,200]][s.k],hops=chHops(pr,pd);return s.ph===0?`A toy costs <b>${cents2(pr)}</b> and you pay with <b>${cents2(pd)}</b>. How much change? Shopkeepers <b>count up</b> from the price. Tap <b>Next hop</b>.`:s.ph<hops.length?`Count up: +${cents2(hops[s.ph-1][1]-hops[s.ph-1][0])} gets to <b>${cents2(hops[s.ph-1][1])}</b>.`:`We reached ${cents2(pd)}! Add the hops: <b>${cents2(pd-pr)}</b> change.`},
+   btns:s=>{const[pr,pd]=[[345,500],[180,500],[725,1000],[60,200]][s.k];return[[s.ph<chHops(pr,pd).length?'Next hop':'Another one',s.ph<chHops(pr,pd).length?'next':'new']]},
+   act(s,b){if(b==='next')s.ph++;else{s.k=(s.k+1)%4;s.ph=0}s.t0=T;snd(1000,.08,'square',.04,1.4)},
+   draw(s){const[pr,pd]=[[345,500],[180,500],[725,1000],[60,200]][s.k],hops=chHops(pr,pd),x0=90,x1=710,sx=v=>x0+(v-pr)/(pd-pr)*(x1-x0),p=lp(s.t0,.7);
+    c.strokeStyle='#f4ecd8';c.lineWidth=5;c.beginPath();c.moveTo(x0,330);c.lineTo(x1,330);c.stroke();lt(cents2(pr),x0,380,24,'#ffd98a');lt(cents2(pd),x1,380,24,'#ffd98a');
+    for(let i=0;i<Math.min(s.ph,hops.length);i++){const[a,b]=hops[i],q=i===s.ph-1?p:1,xa=sx(a),xb=sx(b),hh=Math.min(150,(xb-xa)*.6+40);c.strokeStyle='#7cf5d0';c.lineWidth=5;c.beginPath();for(let j=0;j<=30*q;j++){const t=j/30;c.lineTo(lerp(xa,xb,t),330-Math.sin(t*Math.PI)*hh)}c.stroke();
+     if(q>=1){lcoin([200,100,25,10,5].find(x=>x<=b-a)||5,(xa+xb)/2,330-hh-10,1);pillTxt('+'+cents2(b-a),(xa+xb)/2,330-hh-50,20,'#7cf5d0','#13243f');if(b<pd&&xb-x0>70&&x1-xb>70)lt(cents2(b),xb,380,20)}}
+    if(s.ph>=hops.length&&s.ph)pillTxt('Change: '+cents2(pd-pr),400,80,34,'#ffd98a','#13243f')}}]},
+ {name:'Measuring',glyph:'↔',col:'#e8b45a',tag:'How big? How heavy?',steps:[
+  {t:'Which unit?',init:()=>({k:0,t0:T}),
+   text:s=>[`An <b>ant</b> is about <b>5 millimetres</b> long. A millimetre (mm) is <b>tiny</b>, about as thick as a coin.`,`A <b>crayon</b> is about <b>9 centimetres</b> long. A centimetre (cm) is about as wide as your <b>finger</b>. 10 mm = 1 cm.`,`A <b>door</b> is about <b>2 metres</b> tall. A metre (m) is about one <b>big step</b>. <b>100 cm = 1 m</b>.`,`Your trip to the city might be <b>12 kilometres</b>. A kilometre (km) is about a <b>12 minute walk</b>. <b>1,000 m = 1 km</b>.`][s.k],
+   btns:()=>[['Ant (mm)','0'],['Crayon (cm)','1'],['Door (m)','2'],['Road (km)','3']],act(s,b){s.k=+b;s.t0=T;snd(500+s.k*120,.1,'triangle',.06)},
+   draw(s){const p=lp(s.t0,.6);c.save();c.translate(400,260);c.scale(.6+.4*p,.6+.4*p);c.globalAlpha=p;
+    if(s.k===0){c.fillStyle='#3a1a14';ell(-60,0,34,24);ell(0,0,26,20);ell(56,-4,30,26);c.strokeStyle='#3a1a14';c.lineWidth=5;for(const lx of[-30,0,30])for(const sd of[-1,1]){c.beginPath();c.moveTo(lx*.6,6*sd);c.lineTo(lx,40*sd);c.lineTo(lx+14,48*sd);c.stroke()}c.beginPath();c.moveTo(70,-24);c.quadraticCurveTo(90,-70,110,-60);c.stroke();c.fillStyle='#fff';circ(70,-10,6);lt('zoomed in a LOT!',0,-120,26,'#9ff5e6')}
+    else if(s.k===1){c.fillStyle='#e8413c';rr(-200,-24,340,48,6);c.fill();poly([140,-24,200,0,140,24]);c.fillStyle='#ffd23f';c.fillRect(-150,-24,30,48);c.fillRect(60,-24,30,48)}
+    else if(s.k===2){c.fillStyle='#8a5a2b';rr(-70,-200,140,400,6);c.fill();c.fillStyle='#6a4420';rr(-54,-180,108,150,6);c.fill();rr(-54,0,108,180,6);c.fill();c.fillStyle='#ffd23f';circ(46,10,10)}
+    else{c.fillStyle='#3a3a4a';poly([-300,160,-40,-140,40,-140,300,160]);c.strokeStyle='#ffd23f';c.lineWidth=6;c.setLineDash([30,24]);c.beginPath();c.moveTo(0,160);c.lineTo(0,-140);c.stroke();c.setLineDash([]);c.fillStyle='#5fd6a0';rr(-40,-200,80,50,8);c.fill();lt('City 12 km',0,-168,20,'#13243f')}
+    c.restore();const u=[['5 mm','mm'],['9 cm','cm'],['2 m','m'],['12 km','km']][s.k];pillTxt(u[0],400,460,34,'#ffd98a','#13243f')}},
+  {t:'Heavy or light? Full or empty?',init:()=>({k:0,t0:T}),
+   text:s=>s.k===0?`An <b>apple</b> is light. It weighs about <b>150 grams</b>. A bag of <b>flour</b> is heavy: <b>1 kilogram</b>. That's <b>1,000 grams</b>, so the scale tips down on the flour side!`:`A small <b>cup</b> holds <b>250 millilitres</b> (mL). Pour in <b>4 cups</b> and the jug is full: 4 × 250 = <b>1,000 mL</b>, which is <b>1 litre</b> (L).`,
+   btns:()=>[['Weigh them','0'],['Fill the jug','1']],act(s,b){s.k=+b;s.t0=T;snd(400,.3,'sine',.06,1.5)},
+   draw(s){const p=lp(s.t0,1.2);if(s.k===0){const tilt=-.22*p;c.fillStyle='#8a95a8';c.fillRect(392,200,16,220);poly([340,430,460,430,400,400]);c.save();c.translate(400,200);c.rotate(tilt);c.fillStyle='#b8c2d2';c.fillRect(-260,-6,520,12);
+      for(const sd of[-1,1]){c.save();c.translate(sd*240,0);c.rotate(-tilt);c.strokeStyle='#b8c2d2';c.lineWidth=3;c.beginPath();c.moveTo(-50,90);c.lineTo(0,0);c.lineTo(50,90);c.stroke();c.fillStyle='#b8c2d2';ell(0,92,70,14);
+       if(sd<0){c.fillStyle='#e8413c';circ(0,58,34);c.fillStyle='#5a3a26';c.fillRect(-3,18,6,14);c.fillStyle='#3cc46a';ell(10,20,12,6);lt('150 g',0,140,24,'#ffd98a')}else{c.fillStyle='#efe2c4';rr(-46,0,92,86,10);c.fill();lt('FLOUR',0,44,20,'#5a3a26');lt('1 kg',0,140,24,'#ffd98a')}c.restore()}c.restore()}
+     else{const cups=Math.min(4,Math.floor((T-s.t0)/.9)),part=Math.min(1,((T-s.t0)%.9)/.6),lvl=Math.min(4,cups+(cups<4?part:0))/4;c.fillStyle='rgba(180,230,255,.15)';rr(330,140,160,280,18);c.fill();c.fillStyle='#2f9ee8';const hgt=260*lvl;rr(338,412-hgt,144,hgt,12);c.fill();c.strokeStyle='rgba(220,245,255,.8)';c.lineWidth=5;rr(330,140,160,280,18);c.stroke();
+      for(let i=1;i<=4;i++){const y=412-260*i/4;c.strokeStyle='#f4ecd8';c.lineWidth=3;c.beginPath();c.moveTo(490,y);c.lineTo(510,y);c.stroke();lt((i*250)+' mL',560,y+6,20,'#f4ecd8')}
+      lt(Math.round(lvl*1000)+' mL',410,110,34,'#ffd98a');if(lvl>=1)pillTxt('= 1 litre!',410,465,28,'#9ff5e6','#13243f');
+      if(cups<4){c.save();c.translate(260,120+Math.sin(part*Math.PI)*-20);c.rotate(part*1.2);c.fillStyle='#ff8aa8';rr(-30,-40,60,80,10);c.fill();lt('250',0,8,18,'#13243f');c.restore()}}}}]},
+ {name:'Graphs',glyph:'▥',col:'#ff8aa8',tag:'Votes become bars',steps:[
+  {t:'Votes become bars',init:()=>({v:[3,5,2,4],t0:-9,last:-1,bar:0,bt:-9}),
+   text:s=>{const N=['Apples','Bananas','Grapes','Pears'],mx=Math.max(...s.v),top=N.filter((_,i)=>s.v[i]===mx);return `Kids are voting for their favourite fruit. <b>Each block is one vote.</b> The blocks stack up into columns. `+(s.bar?`Squish the blocks together and you get a <b>bar graph</b>! The <b>tallest bar</b> wins: <b>${top.join(' and ')}</b> with <b>${mx} votes</b>. Read a bar by looking across to the numbers.`:'Tap <b>Make a bar graph</b> to turn the stacks into bars.')},
+   btns:s=>[['Add a vote','vote'],[s.bar?'Show the blocks':'Make a bar graph','bar'],['Start over','zero']],
+   act(s,b){if(b==='vote'){const i=R(0,3);if(s.v[i]<10){s.v[i]++;s.last=i;s.t0=T;snd(700+i*80,.08,'triangle',.06)}}else if(b==='bar'){s.bar^=1;s.bt=T}else{s.v=[0,0,0,0];s.last=-1}},
+   draw(s){const N=['Apples','Bananas','Grapes','Pears'],CL=['#e8413c','#ffd23f','#a66cff','#9ff5a0'],X=150,u=32,bw=90,gp=50,base=430,bp=lp(s.bt,.6),bm=s.bar?bp:1-bp;
+    c.strokeStyle='rgba(244,236,216,'+(.2+.5*bm)+')';c.lineWidth=2;for(let v=0;v<=10;v+=2){const y=base-v*u;c.beginPath();c.moveTo(X-20,y);c.lineTo(X+4*(bw+gp),y);c.stroke();c.globalAlpha=bm;lt(String(v),X-36,y+7,18);c.globalAlpha=1}
+    s.v.forEach((n,i)=>{const x=X+i*(bw+gp);for(let j=0;j<n;j++){const isl=i===s.last&&j===n-1,p=isl?lp(s.t0,.5):1,y=base-(j+1)*u-(1-p)*200,g=lerp(4,0,bm);c.fillStyle=CL[i];rr(x+g,y+g,bw-2*g,u-2*g,lerp(8,2,bm));c.fill();if(bm<.9){c.fillStyle='rgba(255,255,255,'+(.3*(1-bm))+')';c.fillRect(x+g+4,y+g+4,bw-2*g-8,5)}}
+     lt(N[i],x+bw/2,base+32,20);lt(String(n),x+bw/2,base-n*u-14,24,'#ffd98a')});
+    c.strokeStyle='#f4ecd8';c.lineWidth=4;c.beginPath();c.moveTo(X-20,base-10.5*u);c.lineTo(X-20,base);c.lineTo(X+4*(bw+gp),base);c.stroke();lt('Favourite fruit',400,50,28,'#9ff5e6')}}]},
+ {name:'Patterns',glyph:'◆',col:'#7ae8a8',tag:'The pattern train',steps:[
+  {t:'The pattern train',init:()=>({k:0,n:5,t0:T}),
+   text:s=>{const u=PATS[s.k];return `Look for the part that <b>repeats</b>. Here it's <b>${u.map(x=>x).join(', ')}</b>, then it starts again. The glowing box shows one <b>repeating part</b>. Once you know it, you can say what comes next forever!`},
+   btns:()=>[['Add the next car','add'],['New pattern','new']],act(s,b){if(b==='add'){s.n=Math.min(14,s.n+1);s.t0=T;snd(600,.1,'triangle',.06)}else{s.k=(s.k+1)%PATS.length;s.n=5;s.t0=T}},
+   draw(s){const u=PATS[s.k],cw=82,X=40,Y=290,off=Math.max(0,s.n*cw-640);c.save();c.translate(-off,0);
+    for(let i=0;i<s.n;i++){const x=X+i*cw+80,p=i===s.n-1?lp(s.t0,.5):1,yy=Y-(1-p)*80;c.fillStyle='#4a5272';rr(x-34,yy,68,44,8);c.fill();c.fillStyle='#13243f';circ(x-20,yy+48,10);circ(x+20,yy+48,10);lshape(u[i%u.length],x,yy-26,26)}
+    c.fillStyle='#c2361f';rr(X-20,Y-40,76,84,10);c.fill();c.fillStyle='#13243f';c.fillRect(X-6,Y-66,18,28);circ(X+2,Y+48,12);circ(X+34,Y+48,12);
+    const bx=X+80-cw/2+cw*u.length*Math.floor(((T*.6)%Math.max(1,Math.floor(s.n/u.length)))),gl=.5+.5*Math.sin(T*4);c.strokeStyle='rgba(255,217,138,'+(.5+.4*gl)+')';c.lineWidth=4;rr(bx,Y-66,cw*u.length,140,14);c.stroke();c.restore();
+    c.strokeStyle='#8a95a8';c.lineWidth=4;c.beginPath();c.moveTo(0,Y+60);c.lineTo(LW,Y+60);c.stroke();lt('What comes next?',400,90,34,'#9ff5e6')}},
+  {t:'Number patterns',init:()=>({st:3,d:4,ph:0,t0:T}),
+   text:s=>`Start at <b>${s.st}</b> and <b>add ${s.d}</b> every time: ${Array.from({length:s.ph+1},(_,i)=>s.st+s.d*i).join(', ')}${s.ph<5?', ...':''}. The <b>rule</b> is "add ${s.d}". Each jump is the same size!`,
+   btns:s=>[[s.ph<5?'Next jump':'New rule',s.ph<5?'next':'new']],act(s,b){if(b==='next')s.ph++;else{s.st=R(1,9);s.d=R(2,6);s.ph=0}s.t0=T;snd(500+s.ph*60,.1,'triangle',.06,1.3)},
+   draw(s){const mx=s.st+s.d*5,x0=60,x1=740,sx=v=>x0+v/(mx+2)*(x1-x0),p=lp(s.t0,.6);c.strokeStyle='#f4ecd8';c.lineWidth=4;c.beginPath();c.moveTo(x0,360);c.lineTo(x1,360);c.stroke();
+    for(let v=0;v<=mx+2;v++){c.lineWidth=2;c.beginPath();c.moveTo(sx(v),352);c.lineTo(sx(v),368);c.stroke()}
+    for(let i=0;i<=s.ph;i++){const v=s.st+s.d*i;lt(String(v),sx(v),404,24,'#ffd98a');if(i>0){const a=sx(v-s.d),b=sx(v),q=i===s.ph?p:1;c.strokeStyle='#ff8aa8';c.lineWidth=5;c.beginPath();for(let j=0;j<=30*q;j++){const t=j/30;c.lineTo(lerp(a,b,t),360-Math.sin(t*Math.PI)*100)}c.stroke();if(q>=1)pillTxt('+'+s.d,(a+b)/2,240,20,'#ff8aa8','#13243f')}}
+    const fx=s.ph?lerp(sx(s.st+s.d*(s.ph-1)),sx(s.st+s.d*s.ph),p):sx(s.st),fy=338-(s.ph?Math.sin(p*Math.PI)*100:0);c.fillStyle='#3cc46a';ell(fx,fy,20,15);c.fillStyle='#fff';circ(fx-8,fy-12,6);circ(fx+8,fy-12,6);c.fillStyle='#13243f';circ(fx-8,fy-12,3);circ(fx+8,fy-12,3)}}]}
+];
+const PATS=[['circle','square'],['star','star','heart'],['triangle','circle','square'],['heart','square','square','circle']];
+function chHops(pr,pd){const h=[];let v=pr;const q=Math.min(pd,Math.ceil(v/25)*25);if(q>v){h.push([v,q]);v=q}const d=Math.min(pd,Math.ceil(v/100)*100);if(d>v){h.push([v,d]);v=d}if(pd>v)h.push([v,pd]);return h}
+let LS=null;
+function showLearn(){mode='learn';document.body.dataset.mode='learn';hideCard();$('#titlescr').classList.add('hide');$('#learn').classList.remove('hide');LS=null;learnTopics()}
+function learnTopics(){LS=null;$('#lwrap').innerHTML=`<div class="lhd"><button class="go alt sm2" data-l="menu">&#8249; Menu</button><div class="lti"><b>Learning</b><span>Pick a topic. No questions, just see how it works!</span></div></div><div class="lgrid">${LESSONS.map((L2,i)=>`<button class="ltile" data-lk="${i}" style="--c:${L2.col}"><i>${L2.glyph}</i><b>${L2.name}</b><span>${L2.tag}</span></button>`).join('')}</div>`}
+function learnOpen(k,s=0){const L2=LESSONS[k],st=L2.steps[s];LS={k,s,st:st.init()};
+  $('#lwrap').innerHTML=`<div class="lhd"><button class="go alt sm2" data-l="topics">&#8249; Topics</button><div class="lti"><b>${L2.name}</b><span>Part ${s+1} of ${L2.steps.length}: ${st.t}</span></div></div><div class="lmain"><div class="lstage"><canvas id="lcv"></canvas></div><div class="lpanel"><div class="ltxt" id="ltxt"></div><div class="lbtns" id="lbtns"></div><div class="lnav">${s>0?'<button class="go alt sm2" data-l="prev">&#8249; Back</button>':'<span></span>'}${s<L2.steps.length-1?'<button class="go sm2" data-l="next">Next part &#8250;</button>':`<button class="go sm2" data-l="${k<LESSONS.length-1?'nexttopic':'topics'}">${k<LESSONS.length-1?'Next topic &#8250;':'All topics'}</button>`}</div></div></div>`;lRender()}
+function lRender(){if(!LS)return;const st=LESSONS[LS.k].steps[LS.s];$('#ltxt').innerHTML=st.text(LS.st);$('#lbtns').innerHTML=st.btns(LS.st).map(([l,b],i)=>`<button class="go${i?' alt':''} sm2" data-b="${b}">${l}</button>`).join('')}
+$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audioCtx();
+  if(b.dataset.lk!=null){snd(560,.08,'triangle',.06);learnOpen(+b.dataset.lk);return}
+  if(b.dataset.b!=null&&LS){LESSONS[LS.k].steps[LS.s].act(LS.st,b.dataset.b);lRender();return}
+  const a=b.dataset.l;snd(480,.06,'triangle',.05);if(a==='menu'){$('#learn').classList.add('hide');showTitle()}else if(a==='topics')learnTopics();else if(a==='prev')learnOpen(LS.k,LS.s-1);else if(a==='next')learnOpen(LS.k,LS.s+1);else if(a==='nexttopic')learnOpen(LS.k+1)});
+function drLearn(){const cv2=document.getElementById('lcv');if(!cv2||!LS)return;const w=cv2.clientWidth,h=cv2.clientHeight;if(!w||!h)return;if(cv2.width!==Math.round(w*DPR)||cv2.height!==Math.round(h*DPR)){cv2.width=Math.round(w*DPR);cv2.height=Math.round(h*DPR)}
+  const keep=c;c=cv2.getContext('2d');try{c.setTransform(1,0,0,1,0,0);const g=c.createLinearGradient(0,0,0,cv2.height);g.addColorStop(0,'#1a1640');g.addColorStop(1,'#0c1226');c.fillStyle=g;c.fillRect(0,0,cv2.width,cv2.height);
+   const k=Math.min(w/LW,h/LH)*DPR;c.setTransform(k,0,0,k,(cv2.width-LW*k)/2,(cv2.height-LH*k)/2);glow(400,250,380,LESSONS[LS.k].col,.08);LESSONS[LS.k].steps[LS.s].draw(LS.st)}finally{c=keep}}
+
 /* ---------- title screen ---------- */
 let TSEL=0,TCONF=false;
 function hasProgress(){return Object.keys(save.stars).length>0||save.coins>0}
 function titleItems(){const on=v=>`<span class="v${v?'':' off'}">${v?'On':'Off'}</span>`;return[
   {k:'play',h:hasProgress()?'Continue':'Start'},
+  {k:'learn',h:'Learning'},
   {k:'dress',h:'Dress up'},
   {k:'mus',h:'Music'+on(save.music!==false)},
   {k:'snd',h:'Sound'+on(save.sound)},
@@ -1604,6 +1880,7 @@ function titleMenu(){const m=$('#tmenu'),it=titleItems();TSEL=Math.max(0,Math.mi
 function showTitle(){mode='title';TCONF=false;TSEL=0;document.body.dataset.mode='title';hideCard();hideTalk();$('#titlescr').classList.remove('hide');titleMenu();if(AC)setMusic()}
 function titlePick(i){const x=titleItems()[i];if(!x)return;TSEL=i;audioCtx();if(x.k!=='reset')TCONF=false;snd(520,.08,'triangle',.06);
   if(x.k==='play'){$('#titlescr').classList.add('hide');setMap();welcome();return}
+  if(x.k==='learn'){showLearn();return}
   if(x.k==='dress'){dressUp();return}
   if(x.k==='mus'){save.music=save.music===false;store();setMusic()}
   else if(x.k==='snd'){save.sound=!save.sound;store()}
@@ -1640,10 +1917,11 @@ function frame(ts){
   S=mode==='play'?Math.min(H/540,W/480):Math.min(H/600,W/520);oy=mode==='play'?(H/S-540)*(1-(L&&L.oyb||0))+(.58*H/S-GY)*(L&&L.oyb||0):(H/S-540)/2;
   upParts(dt);
   try{
-    if(mode==='title')drTitle();
+    if(mode==='learn')drLearn();
+    else if(mode==='title')drTitle();
     else if(mode==='play'){upPlay(dt);drPlay()}
     else{upMap(dt);if(mode==='map'){c.setTransform(DPR*S,0,0,DPR*S,0,0);drMap()}else drLevels();c.setTransform(DPR*S,0,0,DPR*S,0,oy*DPR*S);c.translate(-cam,0);drParts()}
-  atmos();
+  if(mode!=='learn')atmos();
   drPreview();
   if(TALK.on&&TALK.i<TALK.full.length){TALK.i=Math.min(TALK.full.length,TALK.i+dt*42);const n=Math.floor(TALK.i);$('#tp').textContent=TALK.full.slice(0,n);
     if(n>TALK.last){const ch=TALK.full[n-1]||' ';if(/[A-Za-z0-9]/.test(ch)&&n%2===0){const v=TALK.voice,f=v[0]+((ch.charCodeAt(0)*37)%9)/8*(v[1]-v[0]);snd(f,.035,TALK.kind==='boss'?'sawtooth':'square',.035)}TALK.last=n}}
