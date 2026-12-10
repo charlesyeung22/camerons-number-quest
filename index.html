@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Cameron's Number Quest</title>
-<meta name="claude:search" content="A walkable math adventure game for grade 3 with some grade 4 stretch. A small round explorer walks across an island map to eight themed worlds covering addition, subtraction, multiplication, division, fractions, time and shapes, big numbers and a grade 4 challenge, then plays side-scrolling numbered levels like 1-1 and 1-2 where answering question blocks opens the path. Painterly night-time worlds with glowing plants, misty parallax and overgrown giant old machines, on-screen touch controls for tablets, stars and progress saved in the browser. Similar to a platformer world map game.">
+<meta name="claude:search" content="A walkable math adventure game for grade 3 with some grade 4 stretch. A small round explorer walks across an island map to nine themed worlds covering addition, subtraction, multiplication, division, fractions, time and shapes, big numbers and a grade 4 challenge, then plays side-scrolling numbered levels like 1-1 and 1-2 where answering question blocks opens the path. Painterly night-time worlds with glowing plants, misty parallax and overgrown giant old machines, on-screen touch controls for tablets, stars and progress saved in the browser. Similar to a platformer world map game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -154,6 +154,17 @@ body[data-mode=title] #hud,body[data-mode=title] #mapui,body[data-mode=title] #c
 .grp .set{padding:10px 0;border-bottom:1px solid #eee7da}.grp .set:last-child{border-bottom:0;padding-bottom:2px}.grp .set:first-of-type{padding-top:2px}
 .grp .set strong{font:800 17px/1.2 "Baloo 2",system-ui,sans-serif;color:#1a1640}
 .go.sm2{min-height:44px;font-size:18px;padding:4px 16px;border-radius:12px}
+.story{text-align:left;background:#fffaf0;border:2px solid #ecdcb8;border-radius:16px;padding:12px 16px;margin:8px 0 4px;max-height:44vh;overflow:auto;touch-action:pan-y}
+.story p{margin:0;max-width:none;font-size:18px;line-height:1.6;color:#2a2550}
+.story b{color:#a8401c;background:linear-gradient(transparent 58%,rgba(255,196,90,.5) 58%);padding:0 1px}
+.stt{font:800 20px/1.2 "Baloo 2",system-ui,sans-serif;color:#5a3a8a;margin-bottom:6px}
+.storybox.hide{display:none}
+.rbtn{margin-top:10px}
+.ans.txt button{font:700 18px/1.2 "Baloo 2",system-ui,sans-serif;min-height:60px;padding:8px 10px}
+.ov.low .ans.txt button{font-size:16px;min-height:48px}
+.ov.low .story{max-height:24vh}
+.ov.low .rbtn{margin-top:4px;min-height:38px;font-size:16px}
+@media(max-width:600px){.story p{font-size:16px}.ans.txt button{font-size:16px}}
 .go.danger{background:#e0503a;color:#fff;box-shadow:0 4px 0 #a8321f}
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 12px;background:#e9e2d4;border-radius:14px}
 .seg::-webkit-scrollbar{display:none}
@@ -243,7 +254,8 @@ const WORLDS=[
  {name:'Pie Bakery Hills',topic:'Fractions',sky:['#ff98c4','#ffe6f2'],far:'#ffc4de',mid:'#f2709f',ground:'#8b4a2f',top:'#fff6fa',acc:'#ff4f8b',deco:'bakery',lv:['Shaded parts','Number lines','Bigger or smaller','Equal fractions','Bakery boss']},
  {name:'Clockwork Town',topic:'Time and shapes',sky:['#5f83b0','#d8e5f3'],far:'#8aa0bb',mid:'#c9822e',ground:'#6b4a3a',top:'#c46a3c',acc:'#ffd23f',deco:'clock',lv:['Read the clock','Time passing','Perimeter','Area','Clocktower boss']},
  {name:'Lava Mountain',topic:'Big numbers (grade 4)',sky:['#2e0a10','#b5381f'],far:'#561a1c',mid:'#2a1012',ground:'#2a1414',top:'#ff6a1f',acc:'#ffd23f',deco:'lava',lv:['Rounding','Place value','2-digit times','Bigger times','Volcano boss']},
- {name:'Star Station',topic:'Grade 4 challenge',sky:['#05061a','#1f2c70'],far:'#2a2f6e',mid:'#8fa0ff',ground:'#3f4566',top:'#a8b4ff',acc:'#7cf5ff',deco:'space',grav:.6,lv:['Remainders','Adding fractions','Factors and multiples','Two-step stories','Final boss']}
+ {name:'Star Station',topic:'Grade 4 challenge',sky:['#05061a','#1f2c70'],far:'#2a2f6e',mid:'#8fa0ff',ground:'#3f4566',top:'#a8b4ff',acc:'#7cf5ff',deco:'space',grav:.6,lv:['Remainders','Adding fractions','Factors and multiples','Two-step stories','Final boss']},
+ {name:'Story Library',topic:'Reading',sky:['#120e26','#2a1e44'],far:'#2c2040',mid:'#6a4a8a',ground:'#2e2430',top:'#ffd98a',acc:'#ffb45c',deco:'library',lv:['First chapters','Story time','Read and think','Big readers','Library boss']}
 ];
 
 /* ---------- math ---------- */
@@ -392,13 +404,13 @@ function gStar(l){
   ])();
   return Q(t[0],t[1],t[2],HT.two);
 }
-const GEN=[gAdd,gSub,gMul,gDiv,gFrac,gTime,gBig,gStar];
+const GEN=[gAdd,gSub,gMul,gDiv,gFrac,gTime,gBig,gStar,gRead];
 
 /* ---------- save ---------- */
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')Object.assign(save,d)}catch(e){}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const sk=(w,l)=>`${w+1}-${l}`;
-const worldOpen=w=>save.all||w===0||!!save.stars[sk(w-1,5)];
+const worldOpen=w=>save.all||w===0||w===8||!!save.stars[sk(w-1,5)];
 const levelOpen=(w,l)=>worldOpen(w)&&(save.all||l===1||!!save.stars[sk(w,l-1)]);
 const worldStars=w=>[1,2,3,4,5].reduce((s,l)=>s+(save.stars[sk(w,l)]||0),0);
 
@@ -434,6 +446,8 @@ const BMUS=[
  {vol:.75,key:55,bpm:130,prog:[[0,'m9'],[8,'M7'],[10,'M'],[7,'d7']],lead:'sine',arp:[3,2,1,0,3,2,1,0],echo:1}
 ];
 BMUS.forEach((b,i)=>MUS.push(Object.assign({name:'Boss '+(i+1),pad:'triangle',dens:0,perc:4,drive:1,vol:1.1},b)));
+MUS.push({vol:1.6,name:'Story Library',key:50,bpm:72,prog:[[0,'M7'],[4,'m7'],[5,'M7'],[7,'s4']],pad:'sine',lead:'sine',arp:[0,2,1,3,-1,2,1,-1],oct:36,dens:.14,perc:0,box:1,echo:.4});
+MUS.push({name:'Boss 9',pad:'triangle',dens:0,perc:4,drive:1,vol:1.2,key:50,bpm:134,prog:[[0,'m'],[10,'M'],[8,'M'],[7,'M']],lead:'triangle',arp:[0,2,1,2,0,3,1,2]});
 const MS={tr:-1,step:0,next:0,bus:null,dl:null,timer:null,noise:null,last:0};
 const mtof=m=>440*2**((m-69)/12);
 function audioCtx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
@@ -465,7 +479,7 @@ function mstep(s,t){
   if(tr.perc===3&&pos===0)mnote(t,tr.key-24+ch[0],e*6,'sine',.12,.05,false);
 }
 function musLoop(){if(!AC||MS.tr<0)return;const tr=MUS[MS.tr],e=60/tr.bpm/2;if(MS.next<AC.currentTime)MS.next=AC.currentTime+.05;while(MS.next<AC.currentTime+.25){try{mstep(MS.step,MS.next)}catch(x){}MS.next+=e;MS.step++}}
-function wantTrack(){return mode==='map'||mode==='title'?0:mode==='levels'?MAP.w+1:L?(L.boss&&!L.over?9+L.w:L.w+1):0}
+function wantTrack(){return mode==='map'||mode==='title'?0:mode==='levels'?(MAP.w<8?MAP.w+1:17):L?(L.boss&&!L.over?(L.w<8?9+L.w:18):(L.w<8?L.w+1:17)):0}
 function setMusic(){
   if(!AC||save.music===false){if(MS.bus&&AC)MS.bus.gain.setTargetAtTime(0,AC.currentTime,.3);MS.tr=save.music===false?-1:MS.tr;return}
   musBus();const want=wantTrack();
@@ -504,6 +518,11 @@ const DECO={
   mid(w,x,g,k){gear(x,g-70,40,(k%2?1:-1)*T*.6,w.mid);gear(x+52,g-118,24,(k%2?-1:1)*T,'#8a95a8');c.fillStyle='#4a3a30';c.fillRect(x-4,g-30,8,30)}},
  lava:{far(w,x,k){c.fillStyle=w.far;poly([x-200,GY+20,x-30,GY-230-hs(k)*80,x+30,GY-230-hs(k)*80,x+200,GY+20]);c.fillStyle='#ff6a1f';ell(x,GY-226-hs(k)*80,34,10);c.fillStyle='rgba(255,120,40,.18)';circ(x,GY-250-hs(k)*80,60)},
   mid(w,x,g,k){c.fillStyle='#1a0a0b';poly([x-40,g,x-24,g-90,x-6,g-60,x+10,g-120,x+40,g]);c.strokeStyle='#ff6a1f';c.lineWidth=4;c.beginPath();c.moveTo(x+8,g-100);c.lineTo(x,g-60);c.lineTo(x+12,g-30);c.lineTo(x+4,g);c.stroke();c.fillStyle='#ffd23f';circ(x+30+Math.sin(T*2+k)*6,g-140-((T*40+k*50)%120),3)}},
+ library:{far(w,x,k){const h=210+hs(k)*150,wd=160,x0=x-wd/2;c.fillStyle=w.far;c.fillRect(x0,GY-h,wd,h+30);c.fillRect(x0-12,GY-h-16,wd+24,18);
+   if(hs(k,5)<.35){c.fillStyle=ha(w.warm,.22);c.beginPath();c.arc(x,GY-h-70,34,Math.PI,0);c.lineTo(x+34,GY-h-20);c.lineTo(x-34,GY-h-20);c.fill();glow(x,GY-h-50,90,w.warm,.18)}
+   for(let r=0;r*50<h-34;r++){const y=GY-h+12+r*50;let bx=x0+10;for(let b=0;bx<x0+wd-16&&b<20;b++){const bw=8+hs(k*31+r*7+b,3)*10,bh=24+hs(k*17+r*5+b,4)*16;c.fillStyle=ha(['#7a5a9a','#9a4a5a','#4a6a8a','#8a7a4a'][(b+r+k)&3],.5);c.fillRect(bx,y+42-bh,bw,bh);bx+=bw+2}c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x0+6,y+42,wd-12,6)}},
+  mid(w,x,g,k){const cols=['#8a3a4a','#2f6a7a','#b8892e','#5a4a8a','#3a7a5a'];let y=g;for(let i=0;i<4;i++){const bw=96-i*12+hs(k+i,2)*16,bh=16+hs(k+i,3)*9,ox=(hs(k+i,4)-.5)*16;c.fillStyle=cols[(k+i)%5];rr(x-bw/2+ox,y-bh,bw,bh,3);c.fill();c.fillStyle='#efe2c4';c.fillRect(x+bw/2+ox-9,y-bh+3,6,bh-6);c.fillStyle='rgba(255,220,140,.55)';c.fillRect(x-bw/2+ox+12,y-bh+2,3,bh-4);c.fillRect(x-bw/2+ox+18,y-bh+2,2,bh-4);y-=bh}
+   c.fillStyle='#efe2c4';rr(x-6,y-26,12,26,3);c.fill();c.fillStyle='rgba(0,0,0,.15)';c.fillRect(x+2,y-26,4,26);const fl=Math.sin(T*9+k)*1.5;c.fillStyle='#ffd98a';ell(x+fl*.5,y-35,4.5,8);c.fillStyle='#fff';ell(x,y-33,2,4);glow(x,y-34,80,w.warm,.5)}},
  space:{far(w,x,k){c.fillStyle='#fff';for(let i=0;i<14;i++){const tw=.6+.4*Math.sin(T*3+i+k);c.globalAlpha=tw;circ(x+hs(k*14+i,2)*400-200,-oy+hs(k*14+i,3)*(GY+oy-60),1+hs(i+k,4)*2)}c.globalAlpha=1;if(hs(k,6)<.35){c.fillStyle=P0[k&3];circ(x,140,40+hs(k)*30);c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=4;c.beginPath();c.ellipse(x,140,90,18,-.3,0,Math.PI*2);c.stroke()}},
   mid(w,x,g,k){c.fillStyle='rgba(124,245,255,.25)';c.beginPath();c.arc(x,g,56,Math.PI,0);c.fill();c.strokeStyle=w.mid;c.lineWidth=5;c.stroke();c.fillStyle='#596080';c.fillRect(x+60,g-110,8,110);c.fillStyle=w.acc;circ(x+64,g-114,8+Math.sin(T*4+k)*2)}}
 };
@@ -518,7 +537,8 @@ const MOOD=[
  {sky:['#221433','#552a55','#a45a7c'],far:'#4a2848',tech:'#3e2240',mid:'#c4628f',ground:'#3a2030',top:'#ffd3e4',fg:'#0e0612',glow:'#9ff5e6',warm:'#ffc067',fog:'#8a4a72'},
  {sky:['#0b122c','#1c2b58','#3c4c7a'],far:'#1d2a50',tech:'#1a2548',mid:'#b8742e',ground:'#27222e',top:'#e3a453',fg:'#040712',glow:'#7ce8ff',warm:'#ffb24d',fog:'#4a5a88'},
  {sky:['#12050b','#360d14','#86281a'],far:'#2c0e13',tech:'#2a0c12',mid:'#1a0a0b',ground:'#1d0f12',top:'#ff7a2a',fg:'#070205',glow:'#ffcf6a',warm:'#ff8a3a',fog:'#6a2418'},
- {sky:['#04051a','#141c4a','#2c2e72'],far:'#1d2154',tech:'#1a1e4c',mid:'#7c8cff',ground:'#232946',top:'#8ff5ff',fg:'#020312',glow:'#8ff5ff',warm:'#ffb45c',fog:'#3a3e8a'}];
+ {sky:['#04051a','#141c4a','#2c2e72'],far:'#1d2154',tech:'#1a1e4c',mid:'#7c8cff',ground:'#232946',top:'#8ff5ff',fg:'#020312',glow:'#8ff5ff',warm:'#ffb45c',fog:'#3a3e8a'},
+ {sky:['#120e26','#2a1e44','#5a3a4a'],far:'#2c2040',tech:'#2a1e3c',mid:'#6a4a8a',ground:'#2e2430',top:'#e8c27a',fg:'#08050f',glow:'#ffe6a0',warm:'#ffb45c',fog:'#5a4060'}];
 WORLDS.forEach((w,i)=>{Object.assign(w,MOOD[i]);const v=parseInt(w.ground.slice(1),16),f=x=>Math.min(255,Math.round(x*1.35+8)).toString(16).padStart(2,'0');w.ground='#'+f(v>>16&255)+f(v>>8&255)+f(v&255)});
 function ha(h,a){const v=parseInt(h.slice(1,7),16);return`rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
 function glow(x,y,r,col,a){if(r<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ha(col,a));g.addColorStop(.45,ha(col,a*.35));g.addColorStop(1,ha(col,0));const o=c.globalCompositeOperation;c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.globalCompositeOperation=o}
@@ -829,8 +849,8 @@ const FACTS=[
  'Ants were around when dinosaurs were alive, more than 100 million years ago. Scientists have found ancient ants stuck in tree sap that turned into amber.'
 ];
 const TALK={on:false,full:'',i:0,kind:'mumzy',voice:[620,780],last:0};
-function talkDone(){if(TALK.kind==='boss')bossGo();else endTalk()}
-let lastFact=-1;function showTalk(){let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===lastFact&&FACTS.length>1);lastFact=k;TALK.kind='mumzy';TALK.voice=[620,780];$('#twho').textContent='Mumzy the Rainbow Mummy';$('#tgo').textContent="Let's go!";$('#talk').classList.remove('bosstalk');TALK.full=`Hello, Doogoo! I'm Mumzy, the Rainbow Mummy. Here's a cool ant fact: ${FACTS[k]} Now go beat those questions!`;TALK.i=0;TALK.last=0;TALK.on=true;const t=$('#talk');t.classList.remove('hide');$('#tp').textContent='';snd(300,.3,'sine',.08,1.6)}
+function talkDone(){if(TALK.kind==='boss')bossGo();else if(TALK.kind==='owl'){hideTalk();storyCard()}else endTalk()}
+let lastFact=-1;function showTalk(){if(L&&L.intro&&L.intro.owl){owlTalk();return}let k;do{k=Math.floor(Math.random()*FACTS.length)}while(k===lastFact&&FACTS.length>1);lastFact=k;TALK.kind='mumzy';TALK.voice=[620,780];$('#twho').textContent='Mumzy the Rainbow Mummy';$('#tgo').textContent="Let's go!";$('#talk').classList.remove('bosstalk');TALK.full=`Hello, Doogoo! I'm Mumzy, the Rainbow Mummy. Here's a cool ant fact: ${FACTS[k]} Now go beat those questions!`;TALK.i=0;TALK.last=0;TALK.on=true;const t=$('#talk');t.classList.remove('hide');$('#tp').textContent='';snd(300,.3,'sine',.08,1.6)}
 function hideTalk(){TALK.on=false;$('#talk').classList.add('hide')}
 function endTalk(){if(!L||!L.intro)return;hideTalk();L.intro.ph='leave';burst(L.intro.x,GY-110,RB,24);snd(600,.25,'triangle',.08,1.5)}
 
@@ -923,7 +943,27 @@ const BOSSES=[
    c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3;c.beginPath();c.arc(-6,-24,38,Math.PI*1.15,Math.PI*1.45);c.stroke();
    c.fillStyle='#9aa3b8';ell(0,0,92,20);c.fillStyle='#c7ceda';ell(0,-6,92,12);c.fillStyle='#6b7488';ell(0,10,60,8);
    for(let i=0;i<7;i++){c.fillStyle=(Math.floor(T*6)+i)%3?'#ffd23f':'#ff4fd8';circ(-72+i*24,2,5)}
-   c.restore();}}
+   c.restore();}},
+ {name:'Inky the Bookworm',shout:'SPLOT!',top:300,m:[-70,-170],cols:['#2a1e5a','#4a2f8a','#13102a','#7a5ac8'],draw(ak){
+   const sw=Math.sin(T*1.8),op=ak>0?Math.sin(ak*Math.PI):0;c.fillStyle='rgba(0,0,0,.28)';ell(0,0,110,11);
+   c.fillStyle='#4a1e2c';poly([-112,-6,0,6,112,-6,112,-30,0,-18,-112,-30]);c.fillStyle='#6a2a3a';poly([-108,-30,0,-18,0,-10,-108,-20]);poly([108,-30,0,-18,0,-10,108,-20]);
+   c.fillStyle='#f3e6c8';poly([-100,-52,-4,-36,-4,-18,-100,-30]);poly([100,-52,4,-36,4,-18,100,-30]);c.fillStyle='#d9c9a6';poly([-4,-36,4,-36,4,-18,-4,-18]);
+   c.strokeStyle='rgba(60,40,30,.35)';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-88,-45+i*5+2);c.lineTo(-16,-33+i*4);c.moveTo(88,-45+i*5+2);c.lineTo(16,-33+i*4);c.stroke()}
+   glow(0,-60,140,'#ffe6a0',.22);
+   const seg=[];for(let i=0;i<8;i++){const t=i/7;seg.push([Math.sin(t*2.6+T*1.8)*22*t-t*26-op*t*40,-34-t*172+op*t*10,30-t*6])}
+   for(let i=0;i<seg.length;i++){const[sx,sy,r]=seg[i];c.fillStyle=i%2?'#7ac86a':'#5fae58';circ(sx,sy,r);c.fillStyle=shadeOver(sx-r,sy-r,sx+r,sy+r,.0,.28);circ(sx,sy,r);c.fillStyle='rgba(255,255,255,.18)';ell(sx-r*.35,sy-r*.4,r*.4,r*.22)}
+   const[hx,hy]=seg[7];c.save();c.translate(hx-6,hy-22);
+   c.fillStyle='#86d474';circ(0,0,38);c.fillStyle=shadeOver(-38,-38,38,38,0,.3);circ(0,0,38);c.fillStyle='rgba(255,255,255,.2)';ell(-14,-20,14,8);
+   c.fillStyle='#ff8aa8';ell(-30,10,7,4);ell(14,12,7,4);
+   for(const ex of[-22,4]){c.fillStyle='#fff';circ(ex,-6,11);c.fillStyle='#1a1030';circ(ex-3+Math.sin(T*2)*1.5,-5,5);c.fillStyle='#fff';circ(ex-5,-8,1.8)}
+   c.strokeStyle='#2a1e3c';c.lineWidth=3;c.beginPath();c.arc(-22,-6,13,0,7);c.moveTo(17,-6);c.arc(4,-6,13,0,7);c.stroke();
+   c.strokeStyle='#2a1e3c';c.lineWidth=2.5;c.beginPath();c.moveTo(-34,-24);c.lineTo(-14,-22);c.moveTo(-2,-22);c.lineTo(16,-25);c.stroke();
+   if(op>.05){c.fillStyle='#3a1020';ell(-12,18,12,4+op*12);c.fillStyle='#ff6a8a';ell(-12,22+op*6,6,3)}else{c.strokeStyle='#2a1e3c';c.lineWidth=3;c.beginPath();c.arc(-10,10,10,.3,Math.PI-.3);c.stroke()}
+   c.fillStyle='#3a2a72';c.save();c.translate(4,-36);c.rotate(-.15);rr(-30,-8,60,10,3);c.fill();poly([-36,-8,0,-20,36,-8,0,2]);c.strokeStyle='#ffd23f';c.lineWidth=2;c.beginPath();c.moveTo(0,-9);c.quadraticCurveTo(26,-8,28,8+Math.sin(T*3)*2);c.stroke();c.fillStyle='#ffd23f';circ(28,10+Math.sin(T*3)*2,4);c.restore();
+   c.restore();
+   c.fillStyle='#2a1e5a';for(let i=0;i<3;i++){const a=T*1.4+i*2.1,px=Math.cos(a)*70,py=-150+Math.sin(a*1.3)*30;c.globalAlpha=.75;circ(px,py,5+i);c.globalAlpha=1}
+   c.save();c.translate(54+sw*4,-120);c.rotate(.2+sw*.1);c.fillStyle='#f3e6c8';rr(-10,-26,6,40,3);c.fill();c.fillStyle='#2a1e5a';poly([-10,14,-4,14,-7,24]);c.fillStyle='#ffd23f';c.fillRect(-10,-20,6,4);c.restore();
+   }}
 ];
 function bossDragon(g){
   const pop=g.pop||0;if(pop>=1)return;const B=BOSSES[L.w]||BOSSES[6];
@@ -951,8 +991,8 @@ function drParts(){for(const p of parts){c.globalAlpha=Math.max(0,Math.min(1,p.l
 /* ---------- maps ---------- */
 const MAP={nodes:[],cur:0,px:0,py:0,q:[],face:1,w:0,width:0};
 function setMap(){
-  mode='map';MAP.nodes=WORLDS.map((w,i)=>({x:170+i*300,y:270+Math.sin(i*1.25+.4)*95,open:worldOpen(i)}));MAP.width=170*2+7*300;
-  MAP.cur=Math.min(save.at||0,7);if(!MAP.nodes[MAP.cur].open)MAP.cur=0;const n=MAP.nodes[MAP.cur];MAP.px=n.x;MAP.py=n.y;MAP.q=[];ui();
+  mode='map';MAP.nodes=WORLDS.map((w,i)=>({x:170+i*300,y:270+Math.sin(i*1.25+.4)*95,open:worldOpen(i)}));MAP.width=170*2+(WORLDS.length-1)*300;
+  MAP.cur=Math.min(save.at||0,WORLDS.length-1);if(!MAP.nodes[MAP.cur].open)MAP.cur=0;const n=MAP.nodes[MAP.cur];MAP.px=n.x;MAP.py=n.y;MAP.q=[];ui();
 }
 function setLevels(w,cur){
   mode='levels';MAP.w=w;save.at=w;store();
@@ -1003,8 +1043,9 @@ function startLevel(w,l){
   while(qs.length<n)qs.push(GEN[w](l));
   g=0;while(bq.length<nb&&g<400){g++;const q=GEN[w](hl);if(!seen.has(q.t)){seen.add(q.t);bq.push(q)}}
   while(bq.length<nb)bq.push(GEN[w](hl));
+  const story=w===8?pickStory():null;if(story){qs.length=0;bq.length=0;shuf(story.q.map(rq)).forEach(q=>qs.push(q));shuf(story.b.map(rq)).slice(0,nb).forEach(q=>bq.push(q))}
   const B=buildLevel(n,l),{ground,plats,gems,gates,flag}=B;gates.forEach(g=>{g.hp=nb;g.hpMax=nb});
-  L={w,l,qs,bq,qi:0,ground,plats,gems,gates,flag,hills:B.hills,blocks:B.blocks,springs:B.springs,foes:B.foes,fx:[],safeY:GY,end:flag+500,mist:0,got:0,safe:200,asking:false,done:false,over:false,t:0,lives:5,boss:null,intro:{x:200+760,ph:'walk',y:0}};
+  L={w,l,qs,bq,qi:0,ground,plats,gems,gates,flag,hills:B.hills,blocks:B.blocks,springs:B.springs,foes:B.foes,fx:[],safeY:GY,end:flag+500,mist:0,got:0,safe:200,asking:false,done:false,over:false,t:0,lives:5,boss:null,story,intro:{x:200+760,ph:'walk',y:0}};
   PL.x=200;PL.y=GY;PL.vx=0;PL.vy=0;PL.on=true;PL.face=1;PL.plat=null;PL.inv=0;PL.kb=0;PL.gnd=true;keys.l=keys.r=0;parts=[];mode='play';hideTalk();$('#thief').classList.add('hide');ui();
 }
 const onGround=x=>L.ground.some(s=>x>s[0]-8&&x<s[1]+8);
@@ -1109,7 +1150,7 @@ function guard(g,w){
   c.restore();
 }
 function drFoe(f,w){const dd=f.dead?Math.min(1,(T-f.dead)/.4):0;if(dd>=1)return;c.save();c.translate(f.x,f.y);if(dd){c.scale(1+dd*.5,1-dd*.85);c.globalAlpha=1-dd}
-  const dir=f.dir||1,CC=['#ff7a3d','#ff6fa8','#a66cff','#e8413c','#8a5cf0','#3cc46a','#7cf5ff','#ff9f1c'][L.w];
+  const dir=f.dir||1,CC=['#ff7a3d','#ff6fa8','#a66cff','#e8413c','#8a5cf0','#3cc46a','#7cf5ff','#ff9f1c','#ffb45c'][L.w];
   if(f.t==='walk'){const st=Math.sin(L.t*11+f.x*.01)*4;c.fillStyle='rgba(0,0,0,.25)';ell(0,0,24,5);
     c.fillStyle='#2a1c14';for(const s of[-1,1]){const o=s<0?st:-st;rr(s*10+o-6,-9,12,9,4);c.fill();c.fillStyle='#e9d9b0';for(let i=0;i<3;i++)poly([s*10+o-5+i*4,-1,s*10+o-3+i*4,3,s*10+o-1+i*4,-1]);c.fillStyle='#2a1c14'}
     c.beginPath();for(let i=0;i<=16;i++){const a=Math.PI*(1+i/16),r=24+(i%2?3.5:0);c.lineTo(Math.cos(a)*r,-24+Math.sin(a)*r*.88)}c.lineTo(22,-14);c.quadraticCurveTo(0,0,-22,-14);c.closePath();c.fillStyle=CC;c.fill();
@@ -1130,7 +1171,7 @@ function drFoe(f,w){const dd=f.dead?Math.min(1,(T-f.dead)/.4):0;if(dd>=1)return;
 
 function upPlay(dt){
   const w=WORLDS[L.w],G=2300*(w.grav||1),JV=w.grav?650:830;L.t+=dt;
-  if(L.intro){const I=L.intro;if(I.ph==='walk'){I.x-=260*dt;const md=Math.min(230,vw()*.45);if(I.x<=PL.x+md){I.x=PL.x+md;I.ph='talk';showTalk()}}else if(I.ph==='leave'){I.y-=320*dt;if(I.y<-320){L.intro=null;ui()}}}
+  if(L.intro){const I=L.intro;if(I.ph==='walk'){I.x-=260*dt;const md=Math.min(230,vw()*.45);if(I.x<=PL.x+md){I.x=PL.x+md;I.ph='talk';showTalk()}}else if(I.ph==='leave'){I.y-=320*dt;if(I.y<-320){if(L.story&&!I.owl)L.intro={owl:1,x:PL.x+760,ph:'walk',y:0};else{L.intro=null;ui()}}}}
   if(!L.asking&&!L.over&&Math.random()<dt*.35){const[mx,my]=mouthPos();for(let i=0;i<4;i++)parts.push({x:mx,y:my,vx:PL.face*(60+Math.random()*80),vy:-20-Math.random()*40,l:.4,col:P(['#ff8a2a','#ffd23f','#aaa']),r:3+Math.random()*3,g:-80})}
   updPlats(dt);if(PL.plat&&PL.on){PL.x+=PL.plat.dx;PL.y+=PL.plat.dy}if(PL.inv>0)PL.inv-=dt;
   if(L.asking||L.done||L.over||L.intro){PL.vx=0}else{
@@ -1176,7 +1217,7 @@ function drPlay(){
   L.gems.forEach((g,i)=>{if(!g.got)gem(g.x,g.y+Math.sin(T*3+i)*3,i)});
   c.fillStyle='#13243f';c.fillRect(L.flag,GY-200,7,200);c.fillStyle=w.acc;poly([L.flag+7,GY-198,L.flag+80,GY-176+Math.sin(T*5)*4,L.flag+7,GY-150]);c.fillStyle='#fff';circ(L.flag+28,GY-174,9);
   for(const g of L.gates)g.boss?bossDragon(g):guard(g,w);
-  if(L.intro)mummy(L.intro.x,GY+(L.intro.y||0),TALK.on&&TALK.i<TALK.full.length,Math.max(0,1+(L.intro.y||0)/300));
+  if(L.intro)(L.intro.owl?owl:mummy)(L.intro.x,GY+(L.intro.y||0),TALK.on&&TALK.i<TALK.full.length,Math.max(0,1+(L.intro.y||0)/300));
   const pa=L.patk!=null?Math.max(0,1-(T-L.patk)/.7):0,hu=L.hurt!=null?Math.max(0,1-(T-L.hurt)/.6):0;
   glow(PL.x,PL.y-40,120,w.warm,.16);
   if(PL.inv>0&&Math.floor(T*16)%2)c.globalAlpha=.45;
@@ -1191,17 +1232,17 @@ function drPlay(){
 const ov=$('#ov'),card=$('#card');
 function showCard(html){document.body.classList.add('carding');card.innerHTML=html;ov.classList.remove('hide');const f=card.querySelector('button');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}
 function hideCard(){document.body.classList.remove('carding');ov.classList.add('hide');ov.classList.remove('low');card.innerHTML=''}
-function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;return `<div class="q${long?' long':''}">${q.t}</div>${q.v?`<div class="vis">${q.v}</div>`:''}
-  <div class="ans">${q.c.map((a,i)=>`<button data-a="${a}" data-k="${i+1}">${disp(a)}</button>`).join('')}</div>`}
+function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;const tx=q.c.some(a=>String(a).length>12);return `<div class="q${long?' long':''}">${q.t}</div>${q.v?`<div class="vis">${q.v}</div>`:''}
+  <div class="ans${tx?' txt':''}">${q.c.map((a,i)=>`<button data-a="${String(a).replace(/"/g,'&quot;')}" data-k="${i+1}">${disp(a)}</button>`).join('')}</div>`}
 function ask(gt){
   if(L.asking||L.over)return;L.asking=true;keys.l=keys.r=0;padsOff();
   if(gt.boss){bossTalk(gt);return}
   const q=L.qs[L.qi]||GEN[L.w](L.l);L.cur={q,gt,tries:0};
-  showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}</span><span>World ${L.w+1}-${L.l}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>`);
+  showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}</span><span>World ${L.w+1}-${L.l}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>${storyBtn()}`);
 }
-function bossCard(){const B=L.boss,q=L.bq[B.i];B.end=performance.now()+30000;L.cur={q,gt:B.gt,tries:0,boss:true};
-  showCard(`<div class="boss"><div class="ct"><span>${BOSSES[L.w].name}: ${B.i+1} of ${L.bq.length}</span><span id="bt"></span></div><div class="timer"><i id="tb"></i></div>${qHtml(q)}<div class="fb" id="fb">Answer before the time runs out!</div></div>`);ov.classList.add('low');bossTick()}
-function bossTick(){if(!L||!L.boss||L.over)return;if(!isFinite(L.boss.end)){const bt=document.getElementById('bt'),tb=document.getElementById('tb');if(bt)bt.textContent="Time's up!";if(tb)tb.style.width='0%';return}const tot=30000,rem=Math.max(0,L.boss.end-performance.now());const tb=document.getElementById('tb'),bt=document.getElementById('bt');if(tb)tb.style.width=(rem/tot*100)+'%';if(bt)bt.textContent=Math.ceil(rem/1000)+' seconds left';if(rem<=0)bossTimeout()}
+function bossCard(){const B=L.boss,q=L.bq[B.i];B.end=performance.now()+(L.w===8?45000:30000);L.cur={q,gt:B.gt,tries:0,boss:true};
+  showCard(`<div class="boss"><div class="ct"><span>${BOSSES[L.w].name}: ${B.i+1} of ${L.bq.length}</span><span id="bt"></span></div><div class="timer"><i id="tb"></i></div>${qHtml(q)}<div class="fb" id="fb">Answer before the time runs out!</div>${storyBtn()}</div>`);ov.classList.add('low');bossTick()}
+function bossTick(){if(!L||!L.boss||L.over)return;if(!isFinite(L.boss.end)){const bt=document.getElementById('bt'),tb=document.getElementById('tb');if(bt)bt.textContent="Time's up!";if(tb)tb.style.width='0%';return}const tot=L.w===8?45000:30000,rem=Math.max(0,L.boss.end-performance.now());const tb=document.getElementById('tb'),bt=document.getElementById('bt');if(tb)tb.style.width=(rem/tot*100)+'%';if(bt)bt.textContent=Math.ceil(rem/1000)+' seconds left';if(rem<=0)bossTimeout()}
 function bossTimeout(){const B=L.boss,lv=L;B.end=Infinity;card.querySelectorAll('.ans button').forEach(b=>b.disabled=true);const fb=document.getElementById('fb');if(fb)fb.innerHTML=`<b>Time's up for this one!</b> ${BOSSES[L.w].name} attacks. Here comes a new question.`;L.mist++;bossAttack(B.gt);
   setTimeout(()=>{if(L!==lv||lv.over||lv.boss!==B||lv.lives<=0)return;const seen=new Set(lv.bq.map(q=>q.t)),hl=lv.l>=4?5:lv.l+1;let q,g=0;do{q=GEN[lv.w](hl);g++}while(seen.has(q.t)&&g<200);lv.bq[B.i]=q;bossCard()},1500)}
 function answer(btn){
@@ -1238,6 +1279,7 @@ function fail(kind){
 function retryBoss(){
   if(!L)return;const gt=L.gates.find(g=>g.boss);if(!gt)return;const seen=new Set(L.bq.map(q=>q.t)),nb=L.bq.length,hl=L.l>=4?5:L.l+1,bq=[];let g=0;
   while(bq.length<nb&&g<400){g++;const q=GEN[L.w](hl);if(!seen.has(q.t)){seen.add(q.t);bq.push(q)}}while(bq.length<nb)bq.push(GEN[L.w](hl));
+  if(L.story){bq.length=0;shuf(L.story.b.map(rq)).slice(0,nb).forEach(q=>bq.push(q))}
   L.bq=bq;L.retried=true;L.over=false;L.asking=false;L.lives=Math.max(L.lives,3);gt.hp=gt.hpMax;gt.done=false;gt.pop=0;hideCard();ui();snd(400,.3,'triangle',.08,2);setTimeout(()=>{if(L&&!L.over&&!L.asking)ask(gt)},500);
 }
 card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.set){const[k,v]=b.dataset.set.split(':');save.av[k]=k==='skin'?+v:v;store();snd(700,.06,'triangle',.06);dressUp();return}if(b.dataset.tab){dzTab=b.dataset.tab;dressUp();return}if(b.dataset.a!=null)answer(b);else if(b.dataset.act)act(b.dataset.act)});
@@ -1246,7 +1288,7 @@ function finish(){
   for(let i=0;i<4;i++)snd(520+i*130,.18,'triangle',.1,0,i*.11);
   const worldDone=L.l===5,nxt=L.w+1<8?WORLDS[L.w+1]:null;
   let msg=`${L.qs.length+L.bq.length} questions answered and ${BOSSES[L.w].name} beaten`+(L.mist?`, ${L.mist} wrong ${L.mist===1?'try':'tries'} fixed along the way.`:' with no mistakes!');
-  if(worldDone&&first)msg+=nxt?` You beat ${WORLDS[L.w].name}! ${nxt.name} is now open.`:' You beat every world. Amazing!';
+  if(worldDone&&first)msg+=L.w===8?' You finished the Story Library. What a reader!':L.w===7?' You beat every math world. Amazing!':` You beat ${WORLDS[L.w].name}! ${nxt.name} is now open.`;
   showCard(`<h2>World ${L.w+1}-${L.l} cleared!</h2><div class="stars">${'<b>★</b>'.repeat(st)}${'★'.repeat(3-st)}</div><p>${msg}</p><p class="sm">Gems collected this level: ${L.got}</p>
   <div class="row"><button class="go alt" data-act="lvmap">Level map</button>${L.l<5?'<button class="go" data-act="next">Next level</button>':nxt?'<button class="go" data-act="world">World map</button>':''}<button class="go alt" data-act="again">Play again</button></div>`);
 }
@@ -1256,8 +1298,10 @@ function act(a){
   else if(a==='rboss'){retryBoss()}
   else if(a==='lvsame'){hideCard();setLevels(L.w,L.l-1)}
   else if(a==='lvmap'){hideCard();setLevels(L.w,L.l<5?L.l:4)}
-  else if(a==='world'){hideCard();save.at=Math.min(7,L.w+1);store();setMap()}
+  else if(a==='world'){hideCard();save.at=Math.min(WORLDS.length-1,L.w+1);store();setMap()}
   else if(a==='close'){hideCard();ui()}
+  else if(a==='storyok'){hideCard();endTalk()}
+  else if(a==='story'){const b=document.getElementById('sbx'),bt=card.querySelector('.rbtn');if(b){const on=b.classList.toggle('hide');if(bt)bt.textContent=on?'Read the story again':'Hide the story';if(!on)b.scrollIntoView({block:'nearest'})}snd(660,.08,'triangle',.05)}
   else if(a==='mus'){save.music=save.music===false;store();audioCtx();setMusic();settings()}
   else if(a==='snd'){save.sound=!save.sound;store();settings()}
   else if(a==='all'){save.all=!save.all;store();refreshNodes();settings()}
@@ -1319,6 +1363,106 @@ addEventListener('blur',()=>{keys.l=keys.r=0;padsOff()});
 
 
 
+/* ---------- Story Library: reading world ---------- */
+const STORIES=[
+ {title:'The Real Velociraptor',topic:'raptors',text:'**Velociraptor** was a small, fast dinosaur that lived about **75 million years ago** in what is now the **Gobi Desert in Mongolia**. Its name means **"swift thief."** Movies show it as a giant, but a real Velociraptor was only about the size of a **turkey**, with a long, stiff tail for **balance**. Scientists found little bumps on its arm bones called **quill knobs**, which prove it had **feathers**. It could not fly, but the feathers may have kept it warm. On each foot it had a big **curved claw** that it held up off the ground to keep it **sharp**. One famous **fossil** shows a Velociraptor locked in a fight with a **Protoceratops**, a plant-eater about the size of a sheep.',
+  q:[['Where did Velociraptor live?','The Gobi Desert in Mongolia',['A rainforest in Brazil','The North Pole','The bottom of the ocean']],
+     ['What does the name Velociraptor mean?','Swift thief',['Giant lizard','Feathered king','Tiny tooth']],
+     ['A real Velociraptor was about the size of a…','Turkey',['School bus','Elephant','Mouse']],
+     ['What proves that Velociraptor had feathers?','Quill knobs on its arm bones',['Pictures drawn by cave people','Its long tail','Its sharp teeth']],
+     ['How long ago did Velociraptor live?','About 75 million years ago',['About 100 years ago','Last summer','About 1,000 years ago']],
+     ['Why did it hold its big claw up off the ground?','To keep it sharp',['To dig holes','To swim faster','To scratch its back']],
+     ['What did its long, stiff tail help with?','Balance',['Flying','Swimming','Eating']]],
+  b:[['Which sentence is TRUE?','Velociraptor had feathers but could not fly',['Velociraptor was as big as a house','Velociraptor ate only plants','Velociraptor lived in the ocean']],
+     ['What was Protoceratops?','A plant-eater about the size of a sheep',['A flying reptile','A kind of fish','A baby Velociraptor']],
+     ['In the story, a "fossil" is…','What is left of a living thing from long ago, turned to stone',['A kind of fast car','A dinosaur egg that just hatched','A shiny gem']],
+     ['What is the main idea of the story?','Real Velociraptors were small, feathered and fast',['Velociraptors are still alive today','Movies always show dinosaurs correctly','Mongolia is very cold']]]},
+ {title:'Raptors of the Sky',topic:'birds of prey',text:'Did you know some birds are also called **raptors**? **Birds of prey** like eagles, hawks, owls and falcons hunt other animals using sharp, curved claws called **talons**. The **peregrine falcon** is the **fastest animal on Earth**. When it dives from high in the sky, it can go more than **300 kilometres per hour**, faster than a race car! Eagles have amazing eyesight. An eagle can spot a rabbit from more than **3 kilometres away**. Owls hunt at **night**. Their soft, fringed feathers let them fly **almost silently**, so mice cannot hear them coming. Most raptors have a **hooked beak** for tearing food into small bites.',
+  q:[['What are the sharp claws of a bird of prey called?','Talons',['Feathers','Flippers','Whiskers']],
+     ['Which animal is the fastest on Earth?','The peregrine falcon',['The cheetah','The eagle','The owl']],
+     ['How fast can a peregrine falcon dive?','More than 300 kilometres per hour',['About 20 kilometres per hour','About 3 kilometres per hour','Exactly 100 kilometres per hour']],
+     ['From how far away can an eagle spot a rabbit?','More than 3 kilometres',['3 metres','30 centimetres','1 metre']],
+     ['When do owls hunt?','At night',['At lunchtime','Only in winter','Only when it rains']],
+     ['Why can\'t mice hear owls coming?','Their soft, fringed feathers make them almost silent',['Owls fly too high','Mice are always asleep','Owls hum a quiet song']],
+     ['What shape is a raptor\'s beak?','Hooked',['Flat like a duck\'s','Long and straight','Round like a ball']]],
+  b:[['Which animal is NOT named as a raptor in the story?','Penguin',['Eagle','Hawk','Owl']],
+     ['Why does the story compare a diving falcon to a race car?','Because the falcon is even faster',['Because the falcon has wheels','Because the falcon is red','Because the falcon is loud']],
+     ['The word "silently" means…','Without making noise',['Very quickly','In the dark','With lots of colours']],
+     ['What is the main idea of the story?','Birds of prey have special tools that make them great hunters',['Owls are the only birds that hunt','All birds eat seeds','Race cars are slower than mice']]]},
+ {title:'The Clever Octopus',topic:'sea animals',text:'The **octopus** is one of the cleverest animals in the sea. It has **eight arms**, and the suckers on each arm can **taste and touch** at the same time. An octopus has **three hearts** and **blue blood**. It has **no bones**, so it can squeeze through any gap bigger than its **beak**, the only hard part of its body. When danger comes, an octopus can **change colour** in **less than a second** to hide, or shoot out a cloud of **black ink** and zoom away. Scientists have watched octopuses **open jars** to get a snack inside, and some even carry **coconut shells** to use as a hiding place.',
+  q:[['How many arms does an octopus have?','Eight',['Six','Ten','Four']],
+     ['How many hearts does an octopus have?','Three',['One','Two','Eight']],
+     ['What colour is octopus blood?','Blue',['Red','Green','Yellow']],
+     ['What can the suckers on its arms do?','Taste and touch',['See and hear','Breathe air','Make ink']],
+     ['What is the only hard part of an octopus\'s body?','Its beak',['Its arms','Its hearts','Its suckers']],
+     ['What can an octopus shoot out to escape?','A cloud of black ink',['Bubbles of air','Sharp spikes','Sticky webs']],
+     ['How fast can an octopus change colour?','In less than a second',['In about an hour','In one whole day','It cannot change colour']]],
+  b:[['Why can an octopus squeeze through tiny gaps?','It has no bones',['It has blue blood','It has three hearts','It has suckers']],
+     ['Which fact shows that an octopus is clever?','It can open jars to get food',['It has blue blood','It lives in the sea','It has eight arms']],
+     ['In the story, the word "danger" means…','Something that could cause harm',['A tasty snack','A kind of shell','A very deep part of the sea']],
+     ['What is the main idea of the story?','Octopuses have amazing bodies and are very clever',['Octopuses are a kind of fish','Coconuts grow in the sea','All sea animals have bones']]]},
+ {title:'Captain Comet and the Rubber Band Robot',topic:'superheroes',text:'**Captain Comet** is a superhero who can fly **faster than sound**. Her sidekick is a small, brave dog named **Pixel**, who wears **red goggles**. One morning, a giant robot made of **rubber bands** came bouncing through **Maple City**, knocking over mailboxes and scaring the ducks in the park. Captain Comet tried to punch the robot, but she just **bounced off**! Then Pixel had an idea. He **barked three times**, which was his secret code for **"cold!"** Captain Comet zoomed to the North Pole and came back with a **giant snowball**. She threw it at the robot, the rubber bands **froze stiff**, and the robot stopped bouncing. The mayor gave Pixel a **golden bone** to say thank you.',
+  q:[['What is the superhero\'s name?','Captain Comet',['Captain Rocket','Doctor Bounce','Super Pixel']],
+     ['Who is Captain Comet\'s sidekick?','A dog named Pixel',['A cat named Comet','A robot named Maple','A duck from the park']],
+     ['What does Pixel wear?','Red goggles',['A blue cape','A golden crown','Rubber boots']],
+     ['What was the giant robot made of?','Rubber bands',['Metal pipes','Snowballs','Paper clips']],
+     ['Where did the robot go bouncing?','Maple City',['The North Pole','Rocket Town','The ocean']],
+     ['What happened when Captain Comet punched the robot?','She bounced off',['The robot fell apart','The robot laughed','She fell asleep']],
+     ['What did the mayor give Pixel?','A golden bone',['A new pair of goggles','A giant snowball','A shiny medal']]],
+  b:[['Whose idea saved Maple City?','Pixel\'s idea',['The mayor\'s idea','The robot\'s idea','The ducks\' idea']],
+     ['What did Pixel\'s three barks mean?','"Cold!"',['"Run!"','"Hungry!"','"Hello!"']],
+     ['Why did the snowball stop the robot?','The cold froze the rubber bands stiff',['The snowball was very heavy','The robot was scared of snow','The robot wanted to play']],
+     ['What happened FIRST in the story?','The robot came bouncing through Maple City',['Captain Comet threw a snowball','The mayor gave Pixel a golden bone','The rubber bands froze stiff']]]},
+ {title:'Built for Speed: the Cheetah',topic:'big cats',text:'The **cheetah** is the **fastest land animal**. It can run about **100 kilometres per hour**, as fast as a car on a highway, but only for **about 30 seconds** before it gets tired. Its long **tail** works like a boat\'s **rudder**, helping it **turn sharply** while running. Cheetahs have black lines running from their eyes down to their mouth, called **tear marks**. These marks help block the **sun\'s glare** so they can see their prey. Unlike lions, cheetahs **cannot roar**. Instead, they **purr** like house cats and make a high **chirping** sound like a bird. Most wild cheetahs live in **Africa**.',
+  q:[['What is the fastest land animal?','The cheetah',['The lion','The horse','The elephant']],
+     ['About how fast can a cheetah run?','About 100 kilometres per hour',['About 10 kilometres per hour','About 1,000 kilometres per hour','About 5 kilometres per hour']],
+     ['How long can a cheetah keep up its top speed?','About 30 seconds',['About 3 hours','All day long','About 30 days']],
+     ['What does a cheetah\'s tail help it do?','Turn sharply',['Swim','Climb trees','Dig burrows']],
+     ['What do the tear marks help block?','The sun\'s glare',['The rain','Loud noises','Cold wind']],
+     ['What sounds can a cheetah make?','Purring and chirping',['Loud roaring','Barking','Quacking']],
+     ['Where do most wild cheetahs live?','Africa',['Antarctica','Under the sea','The Moon']]],
+  b:[['Why can\'t a cheetah run fast all day?','It gets tired after about 30 seconds',['Its tail is too long','It is too slow','It is always asleep']],
+     ['The story says the tail works like a "rudder". A rudder is part of a…','Boat',['Car','Kite','Bicycle']],
+     ['Which sentence is TRUE?','Cheetahs cannot roar like lions',['Cheetahs roar louder than lions','Cheetahs live in the ocean','Cheetahs never get tired']],
+     ['What is the main idea of the story?','A cheetah\'s body is built for speed',['Cheetahs are a kind of house cat','Cars are faster than all animals','Lions purr like birds']]]},
+ {title:'The Thunder Twins and the Moon Rock',topic:'superheroes',text:'**Zip** and **Zap** are twins with super powers. **Zip can run super fast**, and **Zap can make lightning** with her fingers. One night, the famous **Moon Rock** went missing from the **City Museum**. The only clue was a trail of **purple glitter** on the floor. Zip raced around the whole city in **ten seconds** and found glitter outside a **bakery**. Inside, a **sneaky** villain called **Doctor Sprinkles** was trying to use the Moon Rock to make **floating cupcakes**! Zap flashed a bright bolt of lightning **so the villain could not see**. While he rubbed his eyes, Zip grabbed the rock. The twins returned it to the museum **before sunrise**, then shared a cupcake.',
+  q:[['What is Zip\'s super power?','Running super fast',['Making lightning','Flying','Turning invisible']],
+     ['What is Zap\'s super power?','Making lightning',['Running super fast','Breathing under water','Talking to animals']],
+     ['What went missing from the museum?','The Moon Rock',['A golden cupcake','A dinosaur egg','A painting of the Moon']],
+     ['What was the only clue?','A trail of purple glitter',['A muddy footprint','A torn map','A cupcake wrapper']],
+     ['Where did Zip find the glitter?','Outside a bakery',['At the park','On the Moon','At the school']],
+     ['What was the villain\'s name?','Doctor Sprinkles',['Captain Cupcake','Professor Glitter','Mister Moon']],
+     ['What did the villain want to make with the Moon Rock?','Floating cupcakes',['A giant robot','Purple lightning','A rocket ship']]],
+  b:[['Why did Zap flash a bolt of lightning?','So the villain could not see',['To bake the cupcakes','To light up the museum','To call the police']],
+     ['When did the twins return the Moon Rock?','Before sunrise',['At lunchtime','After a whole week','The next evening']],
+     ['How long did it take Zip to race around the whole city?','Ten seconds',['Ten minutes','Ten hours','Ten days']],
+     ['Which word from the story describes Doctor Sprinkles?','Sneaky',['Brave','Shy','Sleepy']]]}
+];
+const RHINT='Tap "Read the story again" and look for the <b>bold</b> words.';
+let lastStory=-1;
+function pickStory(){let k;do{k=Math.floor(Math.random()*STORIES.length)}while(k===lastStory&&STORIES.length>1);lastStory=k;return STORIES[k]}
+function rq(x){return Q(x[0],x[1],x[2],RHINT)}
+function gRead(){const s=L&&L.story||STORIES[0];return rq(P([...s.q,...s.b]))}
+function storyHtml(s){return `<div class="story"><div class="stt">${s.title}</div><p>${s.text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p></div>`}
+function storyBtn(){return L&&L.story?`<div class="storybox hide" id="sbx">${storyHtml(L.story)}</div><button class="go alt sm2 rbtn" data-act="story">Read the story again</button>`:''}
+function storyCard(){showCard(`<div class="ct"><span>Story time</span><span>World 9-${L.l}</span></div><h2>${L.story.title}</h2>${storyHtml(L.story).replace('<div class="stt">'+L.story.title+'</div>','')}<p class="sm">The questions in this level are all about this story. You can read it again any time.</p><div class="row"><button class="go" data-act="storyok">I'm ready!</button></div>`)}
+function owlTalk(){TALK.kind='owl';TALK.voice=[440,560];$('#twho').textContent='Professor Hoot';$('#tgo').textContent='Read the story';$('#talk').classList.remove('bosstalk');
+  TALK.full=`Hoo-hoo! Professor Hoot here, the wisest owl in the library. Today's story is about ${L.story.topic}. Read it carefully, because every question in this level is about it!`;TALK.i=0;TALK.last=0;TALK.on=true;$('#talk').classList.remove('hide');$('#tp').textContent='';snd(520,.2,'sine',.07,1.4)}
+function owl(x,y,talking,fade=1){c.save();c.globalAlpha=fade;c.translate(x,y);const hov=Math.sin(T*3)*6,fl=Math.sin(T*14);
+  c.fillStyle='rgba(0,0,0,.22)';ell(0,0,30,6);c.translate(0,-36+hov);
+  glow(0,-50,90,'#ffd98a',.22);
+  for(const s of[-1,1]){c.save();c.translate(s*26,-48);c.rotate(s*(.5+fl*.35));c.fillStyle='#7a5234';ell(s*14,0,22,11);c.fillStyle='#5a3a22';for(let i=0;i<3;i++)ell(s*(20+i*5),4,6,3);c.restore()}
+  c.fillStyle='#8a5e3a';ell(0,-44,32,38);c.fillStyle=shadeOver(-30,-80,30,-6,.35,.2);ell(0,-44,32,38);
+  c.fillStyle='#f0d9b0';ell(0,-30,20,24);c.strokeStyle='rgba(120,80,40,.5)';c.lineWidth=1.4;for(let r=0;r<3;r++)for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*9-4,-38+r*9);c.lineTo(i*9,-34+r*9);c.lineTo(i*9+4,-38+r*9);c.stroke()}
+  c.fillStyle='#7a5234';poly([-24,-72,-30,-98,-12,-80]);poly([24,-72,30,-98,12,-80]);
+  for(const s of[-1,1]){c.fillStyle='#fbf3e0';circ(s*12,-62,11);c.fillStyle='#ffb45c';circ(s*12+2,-61,6.5);c.fillStyle='#1a1020';circ(s*12+2.5,-61,3.4);c.fillStyle='#fff';circ(s*12+.5,-63.5,1.5)}
+  c.strokeStyle='#3a2a1a';c.lineWidth=2.2;c.beginPath();c.arc(-12,-62,12.5,0,Math.PI*2);c.moveTo(24.5,-62);c.arc(12,-62,12.5,0,Math.PI*2);c.moveTo(-1,-63);c.lineTo(1,-63);c.stroke();
+  const mo=talking?Math.abs(Math.sin(T*16))*5:0;c.fillStyle='#ffb000';poly([-5,-52,5,-52,0,-44+mo*.2]);if(mo>1){c.fillStyle='#7a2a10';poly([-4,-47,4,-47,0,-42+mo])}
+  c.fillStyle='#1a1640';poly([-26,-84,0,-94,26,-84,0,-76]);rr(-11,-86,22,8,2);c.fill();c.strokeStyle='#ffd23f';c.lineWidth=1.5;c.beginPath();c.moveTo(0,-88);c.quadraticCurveTo(18,-88,20,-74);c.stroke();c.fillStyle='#ffd23f';circ(20,-72,3);
+  c.save();c.translate(14,-14);c.rotate(-.2);c.fillStyle='#a8322e';rr(-14,-10,28,20,3);c.fill();c.fillStyle='#f6eedb';rr(-12,-8,24,16,2);c.fill();c.fillStyle='#a8322e';c.fillRect(-1,-10,2,20);c.restore();
+  c.fillStyle='#e0a040';for(const s of[-1,1])for(let i=0;i<3;i++)ell(s*8+i*3-3,2,2,4);
+  c.restore()}
+
 /* ---------- boss pre-fight banter ---------- */
 const BLINES=[
  ['Bzzz! I am {B}, and you have bumbled into my hive of {L}! My carrying is legendary. Prepare to be ADDED to my collection!','Halt, little rider! In this meadow, the only thing that adds up is your DEFEAT. Plus one!','{B} here! My stinger is sharp, but my sums are sharper. Let us see if you can bee-t me!'],
@@ -1329,6 +1473,7 @@ const BLINES=[
  ['Tick, tock, tick, tock. I am {B}! Your time in {L} is about to run OUT!','Shapes and clocks are my specialty. And YOUR shape is... a loser-gon!','It is half past DEFEAT o\'clock, Doogoo. Set your watch to LOSING!'],
  ['ROAR! Er, I mean, hello! I am {B}! These big numbers are as hot as my lava breath!','Thousands, millions, BILLIONS! My numbers are so big they will melt your brain!','You round up, I round DOWN... you, that is! To the nearest LOSS!'],
  ['Greetings, Earth rider. I am {B} from Planet Zog. Our computers say your chances are... zero remainder!','Bleep bloop! On Planet Zog, we solve grade 4 math before breakfast. Prepare for abduction... by NUMBERS!','Take me to your leader! Oh wait, it is you? Ha! Let us see if your brain is out of this world!']];
+BLINES.push(['Ahem! I am {B}, and I have eaten every word in this library. Your story? Delicious! Do you even remember what it said?','Shhh! This is a LIBRARY, Doogoo. The only noise allowed is the sound of you getting the answers WRONG!','I have read a million books, rider. Let us see if you read just ONE. Chapter one: your DEFEAT!']);
 function bossTalk(gt){const B=BOSSES[L.w],lines=BLINES[L.w],ln=lines[Math.floor(Math.random()*lines.length)];
   TALK.kind='boss';TALK.voice=[150,240];TALK.full=ln.replace(/\{B\}/g,B.name).replace(/\{L\}/g,WORLDS[L.w].lv[L.l-1]);TALK.i=0;TALK.last=0;TALK.on=true;TALK.gt=gt;
   $('#twho').textContent=B.name;$('#tgo').textContent='Fight!';const t=$('#talk');t.classList.add('bosstalk');t.classList.remove('hide');$('#tp').textContent='';snd(110,.6,'sawtooth',.08,.5)}
