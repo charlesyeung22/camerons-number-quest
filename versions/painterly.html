@@ -142,6 +142,34 @@ body[data-mode=title] #hud,body[data-mode=title] #mapui,body[data-mode=title] #c
 @keyframes tbob{from{transform:translate(0,-50%)}to{transform:translate(6px,-50%)}}
 .tm .warn{color:#ffb45c}
 .ov{z-index:10}
+
+/* ---------- grouped menus ---------- */
+.card h2{margin-bottom:12px}
+.grp{background:#fff;border-radius:18px;padding:12px 14px 14px;margin:0 0 12px;text-align:left;box-shadow:0 1px 0 rgba(20,10,40,.06),0 0 0 1px rgba(20,10,40,.05)}
+.grp h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font:800 12px/1.2 Nunito,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7f9a}
+.grp h3 .cur{font:800 14px/1.2 "Baloo 2",system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#1a1640;background:#f3eee4;border-radius:999px;padding:3px 10px}
+.grp .set{padding:10px 0;border-bottom:1px solid #eee7da}.grp .set:last-child{border-bottom:0;padding-bottom:2px}.grp .set:first-of-type{padding-top:2px}
+.grp .set strong{font:800 17px/1.2 "Baloo 2",system-ui,sans-serif;color:#1a1640}
+.go.sm2{min-height:44px;font-size:18px;padding:4px 16px;border-radius:12px}
+.go.danger{background:#e0503a;color:#fff;box-shadow:0 4px 0 #a8321f}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 12px;background:#e9e2d4;border-radius:14px}
+.seg::-webkit-scrollbar{display:none}
+.seg .tab{border:0;background:transparent;border-radius:10px;min-height:40px;padding:4px 12px;font:800 15px/1 "Baloo 2",system-ui,sans-serif;color:#5d5672;box-shadow:none}
+.seg .tab.on{background:#1a1640;color:#fff;box-shadow:0 2px 8px rgba(20,10,40,.3)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.opts .chip{position:relative;border:2px solid #ebe4d6;background:#faf7f1;border-radius:12px;min-height:46px;padding:4px 8px;font:700 15px/1.1 "Baloo 2",system-ui,sans-serif;color:#2a2550;box-shadow:none}
+.opts .chip.on{border-color:#f39a3c;background:#fff3e2;color:#1a1640;box-shadow:0 0 0 3px rgba(243,154,60,.22)}
+.opts .chip.on::after{content:"";position:absolute;top:5px;right:6px;width:9px;height:5px;border-left:2.5px solid #e8862a;border-bottom:2.5px solid #e8862a;transform:rotate(-45deg)}
+.grp .sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:10px;justify-items:center}
+.grp .sw{width:40px;height:40px;border:3px solid #fff;box-shadow:0 0 0 1px rgba(20,10,40,.15)}
+.grp .sw.on{box-shadow:0 0 0 3px #f39a3c}
+.dz{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.dzl{position:sticky;top:0}
+.card:has(.dz){width:min(700px,100%)}
+#pv{border-radius:18px}
+.dzfoot{position:sticky;bottom:-20px;margin:4px -20px -20px;padding:14px 20px 16px;background:linear-gradient(rgba(246,241,230,0),#f6f1e6 35%)}
+@media(max-width:560px){.dz{grid-template-columns:minmax(0,1fr);gap:10px}.dzl{position:static}#pv{height:180px}.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts .chip{font-size:14px;min-height:44px}}
+
 .tfoot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;font:800 15px/1 "Baloo 2",system-ui,sans-serif;letter-spacing:.22em;color:#2a2458;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.tm button.on::before{animation:none;transform:translateY(-50%)}}
 
@@ -677,10 +705,13 @@ function dressUp(){
   if(ck==='hairC')sw=Object.keys(HAIRC).map(k=>`<button class="sw${A.hairC===k?' on':''}" style="background:${HAIRC[k]}" data-set="hairC:${k}" aria-label="${k}"></button>`).join('');
   else if(ck)sw=Object.keys(COLS).map(k=>`<button class="sw${A[ck]===k?' on':''}" style="background:${k==='rainbow'?'linear-gradient(135deg,'+RB.join(',')+')':COLS[k]}" data-set="${ck}:${k}" aria-label="${k}"></button>`).join('');
   else if(dzTab==='size')sw=SKIN.map((k,i)=>`<button class="sw${A.skin===i?' on':''}" style="background:${k}" data-set="skin:${i}" aria-label="skin tone ${i+1}"></button>`).join('');
-  showCard(`<h2>Dress up Doogoo</h2><div class="dz"><canvas id="pv" aria-label="Your explorer"></canvas><div class="dzo">
-  <div class="tabs">${Object.keys(lab).map(k=>`<button class="tab${dzTab===k?' on':''}" data-tab="${k}">${lab[k]}</button>`).join('')}</div>
-  <div class="chips">${chips}</div>${sw?`<p class="sm">${dzTab==='size'?'Skin':'Colour'}</p><div class="sws">${sw}</div>`:''}</div></div>
-  <div class="row"><button class="go alt" data-act="rand">Surprise me!</button><button class="go" data-act="close">Done</button></div>`);
+  const T1={hat:'Hat style',shirt:'Shirt style',pants:'Bottoms',hair:'Hairstyle',face:'Face extras',size:'Body shape'}[dzTab],T2={hat:'Hat colour',shirt:'Shirt colour',pants:'Bottoms colour',hair:'Hair colour',size:'Skin tone',dragon:'Dragon colour'}[dzTab];
+  const cap=v=>String(v).replace(/^./,m=>m.toUpperCase()),cur=ck?cap(A[ck]):dzTab==='size'?'Tone '+(A.skin+1):'';
+  showCard(`<h2>Dress up Doogoo</h2><div class="dz"><div class="dzl"><canvas id="pv" aria-label="Your explorer"></canvas></div><div class="dzo">
+  <div class="seg" role="tablist">${Object.keys(lab).map(k=>`<button class="tab${dzTab===k?' on':''}" role="tab" aria-selected="${dzTab===k}" data-tab="${k}">${lab[k]}</button>`).join('')}</div>
+  ${chips?`<section class="grp"><h3>${T1}<span class="cur">${cap(A[dzTab])}</span></h3><div class="opts">${chips}</div></section>`:''}
+  ${sw?`<section class="grp"><h3>${T2}<span class="cur">${cur}</span></h3><div class="sws">${sw}</div></section>`:''}</div></div>
+  <div class="row dzfoot"><button class="go alt" data-act="rand">Surprise me!</button><button class="go" data-act="close">Done</button></div>`);
 }
 function randAv(){const A=save.av;A.hat=P(OPT.hat);A.shirt=P(OPT.shirt);A.pants=P(OPT.pants);A.hair=P(OPT.hair);A.face=P(OPT.face);A.size=P(OPT.size);for(const k of['hatC','shirtC','pantsC','dragonC'])A[k]=P(Object.keys(COLS));A.hairC=P(Object.keys(HAIRC))}
 function drPreview(){const pv=document.getElementById('pv');if(!pv)return;const w=pv.clientWidth,h=pv.clientHeight;if(!w||!h)return;if(pv.width!==Math.round(w*DPR)){pv.width=Math.round(w*DPR);pv.height=Math.round(h*DPR)}
@@ -1234,14 +1265,12 @@ function act(a){
 }
 function refreshNodes(){if(mode==='map')MAP.nodes.forEach((n,i)=>n.open=worldOpen(i));else if(mode==='levels')MAP.nodes.forEach(n=>n.open=levelOpen(MAP.w,n.l))}
 function settings(confirmReset){
-  const tg=(on,a)=>`<button class="tg" aria-pressed="${on}" data-act="${a}" aria-label="toggle"></button>`;
+  const tg=(on,a,l)=>`<button class="tg" aria-pressed="${on}" data-act="${a}" aria-label="${l}"></button>`,row=(t,d,ctl)=>`<div class="set"><div><strong>${t}</strong>${d?`<div class="sm">${d}</div>`:''}</div>${ctl}</div>`;
   showCard(`<h2>Settings</h2>
-  <div class="set"><div><strong>Music</strong><div class="sm">Soft background music, a different tune in each world.</div></div>${tg(save.music!==false,'mus')}</div>
-  <div class="set"><div><strong>Sound effects</strong></div>${tg(save.sound,'snd')}</div>
-  <div class="set"><div><strong>Open every world</strong><div class="sm">For grown-ups: skip ahead to any world or level.</div></div>${tg(save.all,'all')}</div>
-  <div class="set"><div><strong>Start over</strong><div class="sm">Clears stars and gems on this device.</div></div>${confirmReset?'<button class="go" style="background:#e0503a;box-shadow:0 5px 0 #a8321f" data-act="reset2">Yes, clear</button>':'<button class="go alt" data-act="reset">Reset</button>'}</div>
-  ${mode!=='title'?'<div class="set"><div><strong>Title screen</strong><div class="sm">Go back to the start menu.</div></div><button class="go alt" data-act="title">Open</button></div>':''}
-  <div class="row"><button class="go" data-act="close">Done</button></div>`);
+  <section class="grp"><h3>Sound</h3>${row('Music','A calm tune for each world, faster for bosses.',tg(save.music!==false,'mus','Music'))}${row('Sound effects','Jumps, gems and answers.',tg(save.sound,'snd','Sound effects'))}</section>
+  <section class="grp"><h3>Gameplay</h3>${row('Open every world','For grown-ups: skip ahead to any world or level.',tg(save.all,'all','Open every world'))}</section>
+  <section class="grp"><h3>Progress<span class="cur">★ ${Object.values(save.stars).reduce((a,b)=>a+b,0)} · ${save.coins} gems</span></h3>${mode!=='title'?row('Title screen','Go back to the start menu.','<button class="go alt sm2" data-act="title">Open</button>'):''}${row('Start over','Clears stars and gems on this device.',confirmReset?'<button class="go sm2 danger" data-act="reset2">Yes, clear</button>':'<button class="go alt sm2" data-act="reset">Reset</button>')}</section>
+  <div class="row dzfoot"><button class="go" data-act="close">Done</button></div>`);
 }
 
 /* ---------- ui state ---------- */
