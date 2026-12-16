@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Cameron's Number Quest</title>
-<meta name="claude:search" content="A walkable math adventure game for grade 3 with some grade 4 stretch. A small round explorer walks across an island map to eleven themed worlds covering addition, subtraction, multiplication, division, fractions, time and shapes, big numbers and a grade 4 challenge, then plays side-scrolling numbered levels like 1-1 and 1-2 where answering question blocks opens the path. Painterly night-time worlds with glowing plants, misty parallax and overgrown giant old machines, on-screen touch controls for tablets, stars and progress saved in the browser. Similar to a platformer world map game.">
+<meta name="claude:search" content="A walkable math adventure game for grade 3 with some grade 4 stretch. A small round explorer walks across an island map to twelve themed worlds (including reading and plant science) covering addition, subtraction, multiplication, division, fractions, time and shapes, big numbers and a grade 4 challenge, then plays side-scrolling numbered levels like 1-1 and 1-2 where answering question blocks opens the path. Painterly night-time worlds with glowing plants, misty parallax and overgrown giant old machines, on-screen touch controls for tablets, stars and progress saved in the browser. Similar to a platformer world map game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -312,7 +312,8 @@ const WORLDS=[
  {name:'Star Station',topic:'Grade 4 challenge',sky:['#05061a','#1f2c70'],far:'#2a2f6e',mid:'#8fa0ff',ground:'#3f4566',top:'#a8b4ff',acc:'#7cf5ff',deco:'space',grav:.6,lv:['Remainders','Adding fractions','Factors and multiples','Two-step stories','Final boss']},
  {name:'Story Library',topic:'Reading',sky:['#120e26','#2a1e44'],far:'#2c2040',mid:'#6a4a8a',ground:'#2e2430',top:'#ffd98a',acc:'#ffb45c',deco:'library',lv:['First chapters','Story time','Read and think','Big readers','Library boss']},
  {name:'Coin Market',topic:'Money and measurement',sky:['#0f1a2c','#24384a'],far:'#2a3444',mid:'#c48a3a',ground:'#3a2e26',top:'#e8b45a',acc:'#ffd23f',deco:'market',lv:['Count the coins','Make change','Rulers and length','Mass and capacity','Market boss']},
- {name:'Pattern Gardens',topic:'Patterns and data',sky:['#0a1a22','#16384a'],far:'#1a3a40',mid:'#3a8a6a',ground:'#1e2c28',top:'#7ae8a8',acc:'#ff8aa8',deco:'garden',lv:['Number patterns','Shape patterns','Picture graphs','Bar graphs','Garden boss']}
+ {name:'Pattern Gardens',topic:'Patterns and data',sky:['#0a1a22','#16384a'],far:'#1a3a40',mid:'#3a8a6a',ground:'#1e2c28',top:'#7ae8a8',acc:'#ff8aa8',deco:'garden',lv:['Number patterns','Shape patterns','Picture graphs','Bar graphs','Garden boss']},
+ {name:'Sprout Greenhouse',topic:'Plant science',sky:['#081a14','#163a2a'],far:'#1a3a2a',mid:'#4aa85a',ground:'#2a2418',top:'#8ef07a',acc:'#ffd23f',deco:'greenhouse',lv:['How plants eat','Roots and stems','Leaves','Flowers and bees','Seeds and sprouting']}
 ];
 
 /* ---------- math ---------- */
@@ -461,14 +462,14 @@ function gStar(l){
   ])();
   return Q(t[0],t[1],t[2],HT.two);
 }
-const GEN=[gAdd,gSub,gMul,gDiv,gFrac,gTime,gBig,gStar,gRead,gMoney,gData];
+const GEN=[gAdd,gSub,gMul,gDiv,gFrac,gTime,gBig,gStar,gRead,gMoney,gData,gRead];
 
 /* ---------- save ---------- */
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')Object.assign(save,d)}catch(e){}}
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 const sk=(w,l)=>`${w+1}-${l}`;
 const UNL={9:[0,5],10:[9,5]};
-const worldOpen=w=>save.all||w===0||w===8||!!save.stars[UNL[w]?sk(...UNL[w]):sk(w-1,5)];
+const worldOpen=w=>save.all||w===0||w===8||w===11||!!save.stars[UNL[w]?sk(...UNL[w]):sk(w-1,5)];
 const levelOpen=(w,l)=>worldOpen(w)&&(save.all||l===1||!!save.stars[sk(w,l-1)]);
 const worldStars=w=>[1,2,3,4,5].reduce((s,l)=>s+(save.stars[sk(w,l)]||0),0);
 
@@ -510,6 +511,8 @@ MUS.push({name:'Coin Market',key:53,bpm:90,prog:[[0,'M'],[5,'M'],[7,'d7'],[0,'M6
 MUS.push({name:'Boss 10',pad:'triangle',dens:0,perc:4,drive:1,vol:1.2,key:53,bpm:138,prog:[[0,'m'],[3,'M'],[10,'M'],[7,'d7']],lead:'square',arp:[0,1,2,3,2,1,0,1]});
 MUS.push({vol:1.6,name:'Pattern Gardens',key:48,bpm:80,prog:[[0,'M9'],[2,'m7'],[4,'m7'],[5,'M7']],pad:'sine',lead:'sine',arp:[0,1,2,3,0,1,2,3],oct:36,dens:.12,perc:2,echo:.35});
 MUS.push({name:'Boss 11',pad:'triangle',dens:0,perc:4,drive:1,vol:1.2,key:48,bpm:130,prog:[[0,'m7'],[5,'m7'],[10,'M'],[7,'M']],lead:'triangle',arp:[0,2,0,3,0,2,1,3]});
+MUS.push({vol:1.6,name:'Sprout Greenhouse',key:55,bpm:78,prog:[[0,'M7'],[2,'m7'],[5,'M7'],[7,'s4']],pad:'triangle',lead:'sine',arp:[0,2,3,-1,1,2,-1,3],dens:.16,perc:1,mallet:1,echo:.3});
+MUS.push({name:'Boss 12',pad:'triangle',dens:0,perc:4,drive:1,vol:1.2,key:43,bpm:132,prog:[[0,'m'],[8,'M'],[5,'m'],[7,'d7']],lead:'sawtooth',arp:[0,1,2,1,0,2,1,3],oct:12});
 const MS={tr:-1,step:0,next:0,bus:null,dl:null,timer:null,noise:null,last:0};
 const mtof=m=>440*2**((m-69)/12);
 function audioCtx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
@@ -592,6 +595,12 @@ const DECO={
    const cl=k%2?['#e8413c','#f6eedb']:['#2f9ee8','#f6eedb'];for(let i=0;i<6;i++){c.fillStyle=cl[i%2];poly([x-66+i*22,g-100,x-44+i*22,g-100,x-44+i*22,g-84,x-55+i*22,g-78,x-66+i*22,g-84])}c.fillStyle='rgba(255,255,255,.15)';c.fillRect(x-66,g-104,132,6);
    for(let i=0;i<5;i++){c.fillStyle=i%2?'#e0a02a':'#ffd23f';ell(x-30,g-48-i*5,13,4)}c.fillStyle='#ffd23f';ell(x-30,g-72,13,4);glow(x-30,g-66,40,'#ffd23f',.35);
    c.fillStyle='#8a95a8';c.fillRect(x+20,g-74,4,30);c.fillRect(x+4,g-76,36,3);c.beginPath();c.moveTo(x+4,g-74);c.lineTo(x-2,g-60);c.lineTo(x+10,g-60);c.fill();c.beginPath();c.moveTo(x+40,g-74);c.lineTo(x+34,g-62);c.lineTo(x+46,g-62);c.fill();c.fillStyle='#e8413c';circ(x+4,g-64,5);c.fillStyle='#3cc46a';circ(x+40,g-66,4)}},
+ greenhouse:{far(w,x,k){const h=230+hs(k)*80,wd=220,x0=x-wd/2;c.strokeStyle=ha(w.glow,.22);c.lineWidth=5;c.fillStyle=ha(w.glow,.05);c.beginPath();c.moveTo(x0,GY+20);c.lineTo(x0,GY-h+wd/2);c.arc(x,GY-h+wd/2,wd/2,Math.PI,0);c.lineTo(x0+wd,GY+20);c.fill();c.stroke();
+   c.lineWidth=2.5;for(let i=1;i<4;i++){const xx=x0+i*wd/4;c.beginPath();c.moveTo(xx,GY+20);c.lineTo(xx,GY-h+wd/2-Math.sqrt(Math.max(0,(wd/2)**2-(xx-x)**2)));c.stroke()}for(let j=1;j<4;j++){const yy=GY-h+wd/2+j*(h-wd/2)/4;c.beginPath();c.moveTo(x0,yy);c.lineTo(x0+wd,yy);c.stroke()}
+   glow(x,GY-h+40,120,w.warm,.12);c.fillStyle=ha(w.mid,.35);for(let i=0;i<5;i++){const lx=x0+20+i*45;ell(lx,GY-20-hs(k*5+i,3)*60,22,40+hs(k+i,4)*30)}},
+  mid(w,x,g,k){const hh=110+hs(k,3)*60,sw=Math.sin(T*1.2+k)*.05;c.fillStyle='#b8623a';poly([x-26,g-40,x+26,g-40,x+20,g,x-20,g]);c.fillStyle='#9a4e2c';c.fillRect(x-30,g-46,60,10);
+   c.save();c.translate(x,g-44);c.rotate(sw);c.strokeStyle='#3a8a3a';c.lineWidth=6;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-8,-hh/2,0,-hh);c.stroke();c.fillStyle='#4aa85a';for(const sd of[-1,1]){c.save();c.translate(-3,-hh*(sd<0?.4:.6));c.rotate(sd*.7);ell(sd*18,0,20,8);c.restore()}
+   c.translate(0,-hh);c.fillStyle='#ffd23f';for(let i=0;i<14;i++){c.save();c.rotate(i*Math.PI/7+T*.2);ell(0,-26,8,15);c.restore()}c.fillStyle='#6a3a1a';circ(0,0,18);c.fillStyle='rgba(255,210,120,.35)';for(let i=0;i<10;i++){const a=i*2.4,r=Math.sqrt(i)*5;circ(Math.cos(a)*r,Math.sin(a)*r,1.8)}glow(0,0,50,'#ffd23f',.25);c.restore()}},
  garden:{far(w,x,k){const n=4;for(let i=0;i<n;i++){const h=60+hs(k*4+i,3)*190,bx=x-90+i*46;c.fillStyle=w.far;rr(bx,GY-h,38,h+30,14);c.fill();c.fillStyle=ha(w.glow,.12);for(let j=0;j*24<h-20;j++)c.fillRect(bx+6,GY-h+12+j*24,26,3)}
    if(hs(k,7)<.4){c.strokeStyle=ha(w.glow,.3);c.lineWidth=3;c.beginPath();for(let i=0;i<n;i++){const h=60+hs(k*4+i,3)*190;c.lineTo(x-71+i*46,GY-h-14)}c.stroke();for(let i=0;i<n;i++){const h=60+hs(k*4+i,3)*190;glow(x-71+i*46,GY-h-14,16,w.glow,.6)}}},
   mid(w,x,g,k){const sh=['c','t','c','t','c'];for(let i=0;i<5;i++){const bx=x-80+i*40,cl=i%2?'#2f7a5a':'#3a9a6a';c.fillStyle='#5a3a26';c.fillRect(bx-3,g-22,6,22);c.fillStyle=cl;if(sh[(i+k)%5]==='c')circ(bx,g-40,20);else poly([bx-20,g-22,bx,g-68,bx+20,g-22]);c.fillStyle='rgba(255,255,255,.12)';circ(bx-6,g-46,6)}
@@ -613,7 +622,8 @@ const MOOD=[
  {sky:['#04051a','#141c4a','#2c2e72'],far:'#1d2154',tech:'#1a1e4c',mid:'#7c8cff',ground:'#232946',top:'#8ff5ff',fg:'#020312',glow:'#8ff5ff',warm:'#ffb45c',fog:'#3a3e8a'},
  {sky:['#120e26','#2a1e44','#5a3a4a'],far:'#2c2040',tech:'#2a1e3c',mid:'#6a4a8a',ground:'#2e2430',top:'#e8c27a',fg:'#08050f',glow:'#ffe6a0',warm:'#ffb45c',fog:'#5a4060'},
  {sky:['#0f1a2c','#24384a','#6a5a3a'],far:'#26303e',tech:'#222a36',mid:'#c48a3a',ground:'#33291f',top:'#e8b45a',fg:'#060810',glow:'#9ff5e6',warm:'#ffbe5c',fog:'#5a5a52'},
- {sky:['#08161e','#143440','#2e6252'],far:'#163438',tech:'#143036',mid:'#3a8a6a',ground:'#1b2a26',top:'#7ae8a8',fg:'#020a0a',glow:'#a0ffd8',warm:'#ffb0c8',fog:'#3a6a62'}];
+ {sky:['#08161e','#143440','#2e6252'],far:'#163438',tech:'#143036',mid:'#3a8a6a',ground:'#1b2a26',top:'#7ae8a8',fg:'#020a0a',glow:'#a0ffd8',warm:'#ffb0c8',fog:'#3a6a62'},
+ {sky:['#081a14','#163a2a','#3a6a3a'],far:'#1a3a2a',tech:'#163226',mid:'#4aa85a',ground:'#2a2418',top:'#8ef07a',fg:'#020a06',glow:'#c8ff9a',warm:'#ffd27a',fog:'#3a6a4a'}];
 WORLDS.forEach((w,i)=>{Object.assign(w,MOOD[i]);const v=parseInt(w.ground.slice(1),16),f=x=>Math.min(255,Math.round(x*1.35+8)).toString(16).padStart(2,'0');w.ground='#'+f(v>>16&255)+f(v>>8&255)+f(v&255)});
 function ha(h,a){const v=parseInt(h.slice(1,7),16);return`rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
 function glow(x,y,r,col,a){if(r<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ha(col,a));g.addColorStop(.45,ha(col,a*.35));g.addColorStop(1,ha(col,0));const o=c.globalCompositeOperation;c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.globalCompositeOperation=o}
@@ -1071,7 +1081,20 @@ const BOSSES=[
    c.fillStyle='#2e9a5a';circ(-74,-104,17);c.fillStyle='#fff';circ(-76,-106,11);const ea=T*1.7;c.fillStyle='#1a1020';circ(-76+Math.cos(ea)*5,-106+Math.sin(ea)*4,5);
    c.strokeStyle='#1e5a34';c.lineWidth=3;c.beginPath();c.arc(-92,-84,16,.4,1.4);c.stroke();
    if(op>.05){c.strokeStyle='#ff6a8a';c.lineWidth=8;c.beginPath();c.moveTo(-108,-82);c.lineTo(-108-op*120,-82-op*10);c.stroke();c.fillStyle='#ff6a8a';circ(-108-op*120,-82-op*10,10)}
-   c.restore();}}
+   c.restore();}},
+ {name:'Snappy the Flytrap',shout:'CHOMP!',top:290,m:[-90,-190],cols:['#7ae86a','#c8ff9a','#3a8a3a','#ffd23f'],draw(ak){
+   const op=ak>0?Math.sin(ak*Math.PI):0,idle=(Math.sin(T*2.4)*.5+.5)*.25,jaw=.25+idle+op*.55,sw=Math.sin(T*1.3)*.06;c.fillStyle='rgba(0,0,0,.25)';ell(0,0,80,10);
+   c.fillStyle='#b8623a';poly([-60,-70,60,-70,46,0,-46,0]);c.fillStyle='#9a4e2c';rr(-68,-84,136,18,6);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(-50,-62,8,54);
+   c.save();c.translate(0,-84);c.rotate(sw);c.strokeStyle='#3a8a3a';c.lineWidth=14;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(24,-60,-6,-120);c.stroke();c.lineCap='butt';
+   c.fillStyle='#4aa85a';for(const sd of[-1,1]){c.save();c.translate(4,-40);c.rotate(sd*.9);ell(sd*34,0,36,12);c.restore()}
+   c.translate(-10,-130);c.rotate(-.15);
+   const lobe=(dir)=>{c.save();c.rotate(dir*jaw);c.fillStyle='#5cc24a';c.beginPath();c.ellipse(-46,0,58,dir<0?36:30,0,dir<0?Math.PI:0,dir<0?0:Math.PI);c.fill();c.fillStyle='#e8413c';c.beginPath();c.ellipse(-46,0,48,dir<0?26:22,0,dir<0?Math.PI:0,dir<0?0:Math.PI);c.fill();
+    c.fillStyle='#f4f0d8';for(let i=0;i<8;i++){const x=-96+i*12.5;poly([x,0,x+5,dir*-12,x+10,0])}c.fillStyle='#4aa85a';for(let i=0;i<7;i++){const a=dir<0?Math.PI+.25+i*.38:.25+i*.38;const ex=-46+Math.cos(a)*58,ey=Math.sin(a)*(dir<0?36:30);c.save();c.translate(ex,ey);c.rotate(a+Math.PI/2);poly([-2,0,0,-12,2,0]);c.restore()}c.restore()};
+   lobe(1);c.fillStyle='rgba(120,20,20,.6)';ell(-46,0,40,4+op*10);lobe(-1);
+   c.save();c.rotate(-jaw);for(const ex of[-62,-30]){c.fillStyle='#fff';circ(ex,-40,12);c.fillStyle='#1a1020';circ(ex-4+Math.sin(T*2)*2,-39,5.5);c.fillStyle='#fff';circ(ex-6,-42,2)}c.strokeStyle='#1e5a24';c.lineWidth=3;c.beginPath();c.moveTo(-76,-56);c.lineTo(-52,-52);c.moveTo(-40,-52);c.lineTo(-18,-56);c.stroke();c.restore();
+   if(op>.3){c.fillStyle='rgba(200,255,154,.8)';ell(-92,10+op*14,4,8)}c.restore();
+   c.fillStyle='#2a2d38';const fx=60+Math.sin(T*3)*20,fy=-240+Math.cos(T*4.3)*14;circ(fx,fy,5);c.fillStyle='rgba(220,240,255,.7)';ell(fx-4,fy-5,4,2.5);ell(fx+4,fy-5,4,2.5);
+   }}
 ];
 function bossDragon(g){
   const pop=g.pop||0;if(pop>=1)return;const B=BOSSES[L.w]||BOSSES[6];
@@ -1151,7 +1174,7 @@ function startLevel(w,l,tr){
   while(qs.length<n)qs.push(GEN[w](l));
   g=0;while(bq.length<nb&&g<400){g++;const q=GEN[w](hl);if(!seen.has(q.t)){seen.add(q.t);bq.push(q)}}
   while(bq.length<nb)bq.push(GEN[w](hl));
-  const story=w===8?pickStory():null;if(story){qs.length=0;bq.length=0;shuf(story.q.map(rq)).forEach(q=>qs.push(q));shuf(story.b.map(rq)).slice(0,nb).forEach(q=>bq.push(q))}
+  const story=w===8?pickStory():w===11?PLANTS[l-1]:null;if(story){qs.length=0;bq.length=0;shuf(story.q.map(rq)).forEach(q=>qs.push(q));shuf(story.b.map(rq)).slice(0,nb).forEach(q=>bq.push(q))}
   if(tr){qs.length=0;bq.length=0;for(let i=0;i<n;i++){const k=tr[i%tr.length],[a,b]=k.split(':').map(Number),q=GEN[a](b);q.k=k;q.rev=true;qs.push(q)}shuf(qs);for(let i=0;i<nb;i++){const k=tr[i%tr.length],[a,b]=k.split(':').map(Number),q=GEN[a](Math.min(5,b+1));q.k=a+':'+Math.min(5,b+1);bq.push(q)}}
   else if(!story){const ml=missList().filter(x=>x[0]!==w+':'+l);if(ml.length){const k=ml[Math.floor(Math.random()*Math.min(3,ml.length))][0],[a,b]=k.split(':').map(Number),q=GEN[a](b);q.k=k;q.rev=true;qs[R(1,n-2)]=q}}
   const B=buildLevel(n,l),{ground,plats,gems,gates,flag}=B;gates.forEach(g=>{g.hp=nb;g.hpMax=nb});
@@ -1260,7 +1283,7 @@ function guard(g,w){
   c.restore();
 }
 function drFoe(f,w){const dd=f.dead?Math.min(1,(T-f.dead)/.4):0;if(dd>=1)return;c.save();c.translate(f.x,f.y);if(dd){c.scale(1+dd*.5,1-dd*.85);c.globalAlpha=1-dd}
-  const dir=f.dir||1,CC=['#ff7a3d','#ff6fa8','#a66cff','#e8413c','#8a5cf0','#3cc46a','#7cf5ff','#ff9f1c','#ffb45c','#e0a02a','#ff8aa8'][L.w];
+  const dir=f.dir||1,CC=['#ff7a3d','#ff6fa8','#a66cff','#e8413c','#8a5cf0','#3cc46a','#7cf5ff','#ff9f1c','#ffb45c','#e0a02a','#ff8aa8','#ffb84a'][L.w];
   if(f.t==='walk'){const st=Math.sin(L.t*11+f.x*.01)*4;c.fillStyle='rgba(0,0,0,.25)';ell(0,0,24,5);
     c.fillStyle='#2a1c14';for(const s of[-1,1]){const o=s<0?st:-st;rr(s*10+o-6,-9,12,9,4);c.fill();c.fillStyle='#e9d9b0';for(let i=0;i<3;i++)poly([s*10+o-5+i*4,-1,s*10+o-3+i*4,3,s*10+o-1+i*4,-1]);c.fillStyle='#2a1c14'}
     c.beginPath();for(let i=0;i<=16;i++){const a=Math.PI*(1+i/16),r=24+(i%2?3.5:0);c.lineTo(Math.cos(a)*r,-24+Math.sin(a)*r*.88)}c.lineTo(22,-14);c.quadraticCurveTo(0,0,-22,-14);c.closePath();c.fillStyle=CC;c.fill();
@@ -1348,12 +1371,12 @@ function qHtml(q){const long=q.t.replace(/<[^>]+>/g,'').length>40;const tx=q.c.s
 function ask(gt){
   if(L.asking||L.over)return;L.asking=true;keys.l=keys.r=0;padsOff();
   if(gt.boss){bossTalk(gt);return}
-  const q=L.qs[L.qi]||GEN[L.w](L.l);if(!q.k&&L.w!==8&&!L.tricky)q.k=L.w+':'+L.l;L.cur={q,gt,tries:0};
+  const q=L.qs[L.qi]||GEN[L.w](L.l);if(!q.k&&!L.story&&!L.tricky)q.k=L.w+':'+L.l;L.cur={q,gt,tries:0};
   showCard(`<div class="ct"><span>Question ${L.qi+1} of ${L.qs.length}${q.rev&&!L.tricky?' <span class="revtag">Tricky one!</span>':''}</span><span>${L.tricky?'Tricky ones':`World ${L.w+1}-${L.l}`}</span></div>${qHtml(q)}<div class="fb" id="fb">Tap the answer.</div>${storyBtn()}`);
 }
-function bossCard(){const B=L.boss,q=L.bq[B.i];if(!q.k&&L.w!==8&&!L.tricky)q.k=L.w+':'+(L.l>=4?5:L.l+1);B.end=performance.now()+(L.w===8?45000:30000);L.cur={q,gt:B.gt,tries:0,boss:true};
+function bossCard(){const B=L.boss,q=L.bq[B.i];if(!q.k&&!L.story&&!L.tricky)q.k=L.w+':'+(L.l>=4?5:L.l+1);B.end=performance.now()+(L.story?45000:30000);L.cur={q,gt:B.gt,tries:0,boss:true};
   showCard(`<div class="boss"><div class="ct"><span>${BOSSES[L.w].name}: ${B.i+1} of ${L.bq.length}</span><span id="bt"></span></div><div class="timer"><i id="tb"></i></div>${qHtml(q)}<div class="fb" id="fb">Answer before the time runs out!</div>${storyBtn()}</div>`);ov.classList.add('low');bossTick()}
-function bossTick(){if(!L||!L.boss||L.over)return;if(!isFinite(L.boss.end)){const bt=document.getElementById('bt'),tb=document.getElementById('tb');if(bt)bt.textContent="Time's up!";if(tb)tb.style.width='0%';return}const tot=L.w===8?45000:30000,rem=Math.max(0,L.boss.end-performance.now());const tb=document.getElementById('tb'),bt=document.getElementById('bt');if(tb)tb.style.width=(rem/tot*100)+'%';if(bt)bt.textContent=Math.ceil(rem/1000)+' seconds left';if(rem<=0)bossTimeout()}
+function bossTick(){if(!L||!L.boss||L.over)return;if(!isFinite(L.boss.end)){const bt=document.getElementById('bt'),tb=document.getElementById('tb');if(bt)bt.textContent="Time's up!";if(tb)tb.style.width='0%';return}const tot=L.story?45000:30000,rem=Math.max(0,L.boss.end-performance.now());const tb=document.getElementById('tb'),bt=document.getElementById('bt');if(tb)tb.style.width=(rem/tot*100)+'%';if(bt)bt.textContent=Math.ceil(rem/1000)+' seconds left';if(rem<=0)bossTimeout()}
 function bossTimeout(){const B=L.boss,lv=L;if(L.cur&&L.cur.tries===0){track(L.cur.q,false);addMiss(L.cur.q)}B.end=Infinity;card.querySelectorAll('.ans button').forEach(b=>b.disabled=true);const fb=document.getElementById('fb');if(fb)fb.innerHTML=`<b>Time's up for this one!</b> ${BOSSES[L.w].name} attacks. Here comes a new question.`;L.mist++;bossAttack(B.gt);
   setTimeout(()=>{if(L!==lv||lv.over||lv.boss!==B||lv.lives<=0)return;const seen=new Set(lv.bq.map(q=>q.t)),hl=lv.l>=4?5:lv.l+1;let q,g=0;do{q=GEN[lv.w](hl);g++}while(seen.has(q.t)&&g<200);lv.bq[B.i]=q;bossCard()},1500)}
 function answer(btn){
@@ -1402,7 +1425,7 @@ function finish(){
   const nw=WORLDS.map((_,i)=>i).filter(i=>!ob[i]&&worldOpen(i));L.newW=nw;for(let i=0;i<4;i++)snd(520+i*130,.18,'triangle',.1,0,i*.11);
   const worldDone=L.l===5,nxt=L.w+1<8?WORLDS[L.w+1]:null;
   let msg=`${L.qs.length+L.bq.length} questions answered and ${BOSSES[L.w].name} beaten`+(L.mist?`, ${L.mist} wrong ${L.mist===1?'try':'tries'} fixed along the way.`:' with no mistakes!');
-  if(worldDone&&first)msg+=` You beat ${WORLDS[L.w].name}!`+(nw.length?` ${nw.map(i=>WORLDS[i].name).join(' and ')} ${nw.length>1?'are':'is'} now open.`:L.w===8?' What a reader!':' Amazing!');
+  if(worldDone&&first)msg+=` You beat ${WORLDS[L.w].name}!`+(nw.length?` ${nw.map(i=>WORLDS[i].name).join(' and ')} ${nw.length>1?'are':'is'} now open.`:L.w===8?' What a reader!':L.w===11?' What a plant expert!':' Amazing!');
   showCard(`<h2>World ${L.w+1}-${L.l} cleared!</h2><div class="stars">${'<b>★</b>'.repeat(st)}${'★'.repeat(3-st)}</div><p>${msg}</p><p class="sm">Gems collected this level: ${L.got}</p>
   <div class="row"><button class="go alt" data-act="lvmap">Level map</button>${L.l<5?'<button class="go" data-act="next">Next level</button>':nw.length?'<button class="go" data-act="world">World map</button>':''}<button class="go alt" data-act="again">Play again</button></div>`);
 }
@@ -1420,7 +1443,7 @@ function act(a){
   else if(a==='world'){hideCard();save.at=L.newW&&L.newW.length?L.newW[0]:Math.min(WORLDS.length-1,L.w+1);store();setMap()}
   else if(a==='close'){hideCard();ui()}
   else if(a==='storyok'){hideCard();endTalk()}
-  else if(a==='story'){const b=document.getElementById('sbx'),bt=card.querySelector('.rbtn');if(b){const on=b.classList.toggle('hide');if(bt)bt.textContent=on?'Read the story again':'Hide the story';if(!on)b.scrollIntoView({block:'nearest'})}snd(660,.08,'triangle',.05)}
+  else if(a==='story'){const b=document.getElementById('sbx'),bt=card.querySelector('.rbtn');if(b){const on=b.classList.toggle('hide');if(bt)bt.textContent=on?'Read the '+RW()+' again':'Hide the '+RW();if(!on)b.scrollIntoView({block:'nearest'})}snd(660,.08,'triangle',.05)}
   else if(a==='mus'){save.music=save.music===false;store();audioCtx();setMusic();settings()}
   else if(a==='snd'){save.sound=!save.sound;store();settings()}
   else if(a==='all'){save.all=!save.all;store();refreshNodes();settings()}
@@ -1560,16 +1583,79 @@ const STORIES=[
      ['How long did it take Zip to race around the whole city?','Ten seconds',['Ten minutes','Ten hours','Ten days']],
      ['Which word from the story describes Doctor Sprinkles?','Sneaky',['Brave','Shy','Sleepy']]]}
 ];
-const RHINT='Tap "Read the story again" and look for the <b>bold</b> words.';
+const RW=()=>L&&L.w===11?'lesson':'story';
+const RHINT='Tap the <b>Read again</b> button and look for the <b>bold</b> words.';
+const PLANTS=[
+ {title:'How Plants Make Food',topic:'how plants make their own food',text:'Plants do not eat like we do. They **make their own food** using sunlight! This is called **photosynthesis**. Leaves have a green material called **chlorophyll** that catches **sunlight**. The roots soak up **water** from the soil, and tiny holes in the leaves called **stomata** let in a gas from the air called **carbon dioxide**. Using the sun\'s energy, the leaf turns the water and carbon dioxide into **sugar**, which is the plant\'s food. Extra sugar is saved as **starch**. While it works, the plant gives off **oxygen**, the gas that people and animals need to **breathe**.',
+  q:[['What is photosynthesis?','How plants make their own food using sunlight',['How plants drink rain','How bees make honey','How seeds travel']],
+     ['What green material in leaves catches sunlight?','Chlorophyll',['Pollen','Nectar','Starch']],
+     ['Which gas do plants take in from the air?','Carbon dioxide',['Oxygen','Steam','Smoke']],
+     ['What are the tiny holes in leaves called?','Stomata',['Roots','Petals','Veins']],
+     ['What food does the plant make?','Sugar',['Bread','Salt','Pollen']],
+     ['What gas do plants give off that we breathe?','Oxygen',['Carbon dioxide','Helium','Smoke']],
+     ['Where does the plant get its water?','From the soil, through the roots',['From the sun','From the flowers','From the air only']]],
+  b:[['Which three things does a plant use to make food?','Sunlight, water and carbon dioxide',['Soil, rocks and wind','Pollen, nectar and seeds','Milk, sugar and salt']],
+     ['Why are most leaves green?','Because of chlorophyll',['Because they are cold','Because of the soil','Because of the rain']],
+     ['A plant is kept in a dark closet for weeks. What happens?','It cannot make food, so it gets weak',['It grows faster','It turns into a flower','Nothing changes']],
+     ['What is the main idea?','Plants use sunlight to make their own food',['Plants eat bugs for dinner','All leaves are red','Oxygen is a kind of food']]]},
+ {title:'Roots and Stems',topic:'roots and stems',text:'**Roots** grow under the ground. They have two big jobs: they **hold the plant in the soil** so it does not blow away, and they **soak up water and minerals**. Tiny **root hairs** help the roots take in even more water. Some roots also store food. When you eat a **carrot**, you are eating a root! The **stem** holds the plant up **toward the light**. It also works like a **drinking straw**. Tubes called **xylem** carry water up from the roots to the leaves, and tubes called **phloem** carry the sugar food to every part of the plant. A **tree trunk** is a big, woody stem.',
+  q:[['What are the two big jobs of roots?','Hold the plant in the soil and soak up water',['Make seeds and smell nice','Catch sunlight and make oxygen','Attract bees and make pollen']],
+     ['What do tiny root hairs help with?','Taking in more water',['Catching flies','Making flowers','Keeping the plant warm']],
+     ['Which of these is a root we eat?','Carrot',['Apple','Lettuce','Corn']],
+     ['What does the stem hold the plant up toward?','The light',['The ground','The rain clouds','The roots']],
+     ['Which tubes carry water up the stem?','Xylem',['Phloem','Petals','Stomata']],
+     ['Which tubes carry food to every part?','Phloem',['Xylem','Root hairs','Seeds']],
+     ['A tree trunk is a big, woody…','Stem',['Root','Leaf','Flower']]],
+  b:[['The story says the stem works like a…','Drinking straw',['Paint brush','Umbrella','Ladder']],
+     ['What would happen if a plant lost all its roots?','It could not get water and would wilt',['It would grow taller','It would make more flowers','It would turn blue']],
+     ['Which part of the plant is usually under the ground?','The roots',['The flowers','The leaves','The seeds']],
+     ['What is the main idea?','Roots and stems hold the plant and move water and food',['Carrots are a kind of tree','Stems make all the seeds','Roots catch sunlight']]]},
+ {title:'Leaves: the Food Factories',topic:'leaves',text:'Leaves are the plant\'s **food factories**. Most leaves are **flat and wide** so they can **catch lots of sunlight**. Thin lines called **veins** carry water into the leaf and food out of it, and help hold the leaf flat. Water also escapes out of the leaf\'s tiny holes as invisible **water vapour**. This is called **transpiration**, and it helps **pull more water up** from the roots. In **autumn**, many trees stop making green chlorophyll. The green fades and **yellow, orange and red** colours show, then the leaves fall and the tree rests for winter. A **cactus** has sharp spines instead of wide leaves. Its spines are leaves too, and they help it **save water** in the dry desert.',
+  q:[['Why are most leaves flat and wide?','To catch lots of sunlight',['To scare animals','To hold more seeds','To keep the roots warm']],
+     ['What do the veins in a leaf do?','Carry water in and food out',['Make pollen','Catch insects','Make the leaf smell nice']],
+     ['What is transpiration?','Water escaping from leaves as vapour',['Seeds blowing in the wind','Bees visiting flowers','Roots growing down']],
+     ['Why do leaves change colour in autumn?','Trees stop making green chlorophyll',['The leaves get painted by rain','The sun turns orange','Bugs eat the green part']],
+     ['Which colours show in autumn leaves?','Yellow, orange and red',['Blue, purple and pink','Black and white','Only bright green']],
+     ['A cactus spine is really a…','Leaf',['Root','Seed','Flower']],
+     ['The story calls leaves the plant\'s…','Food factories',['Water pipes','Seed packets','Umbrellas']]],
+  b:[['How does transpiration help the plant?','It pulls more water up from the roots',['It makes the leaves fall','It makes the flowers open','It keeps bugs away']],
+     ['Why does a cactus have spines instead of wide leaves?','To save water in the dry desert',['To catch more rain','To grow faster','To make more oxygen']],
+     ['In the story, "water vapour" means…','Water as an invisible gas',['Frozen water','Muddy water','Sugar water']],
+     ['What is the main idea?','Leaves are shaped and built to make food for the plant',['All trees lose leaves in summer','Cactus spines are roots','Leaves are only for decoration']]]},
+ {title:'Flowers and Pollination',topic:'flowers and bees',text:'Flowers help plants **make seeds**. Their bright **petals** and sweet **nectar** invite visitors like **bees, butterflies and hummingbirds**. Inside the flower, a part called the **stamen** makes a yellow dust called **pollen**. When a bee drinks nectar, pollen sticks to its **fuzzy body**. Then the bee flies to another flower and the pollen rubs off onto that flower\'s **pistil**. Moving pollen from flower to flower is called **pollination**. After pollination, the flower can make **seeds**, and the part around the seeds often grows into a **fruit**, like an apple. Some plants, like grass and corn, use the **wind** to carry their pollen instead.',
+  q:[['What is the main job of a flower?','To help the plant make seeds',['To soak up water','To hold the plant up','To make chlorophyll']],
+     ['What brings bees to a flower?','Bright petals and sweet nectar',['Loud music','Cold water','Dark shade']],
+     ['What is the yellow dust in flowers called?','Pollen',['Nectar','Sugar','Sand']],
+     ['Which part of the flower makes pollen?','The stamen',['The root','The stem','The seed coat']],
+     ['Moving pollen from flower to flower is called…','Pollination',['Photosynthesis','Transpiration','Germination']],
+     ['After pollination, the part around the seeds often grows into a…','Fruit',['Root','Leaf','Thorn']],
+     ['What carries pollen for grass and corn?','The wind',['Bees','Fish','Rain clouds']]],
+  b:[['Why are bees important to flowers?','They carry pollen from flower to flower',['They water the flowers','They eat the seeds','They make the petals bright']],
+     ['Which happens FIRST?','Pollen sticks to a bee drinking nectar',['A fruit grows around the seeds','The flower makes seeds','An apple is ready to eat']],
+     ['Which part of a flower receives pollen from the bee?','The pistil',['The stamen','The root','The leaf']],
+     ['What is the main idea?','Flowers use pollination to make seeds',['Bees live inside flowers','Fruit grows on roots','Wind makes nectar']]]},
+ {title:'Seeds and Sprouting',topic:'seeds and how they sprout',text:'A seed is a **baby plant** packed with **stored food**, wrapped in a tough **seed coat**. To sprout, a seed needs **water, warmth and air**. Sprouting is called **germination**. Most seeds do **not need sunlight** to sprout, because the **stored food** feeds the baby plant until its first leaves can make food. First a tiny **root** grows down, then a **shoot** pushes up toward the light. Seeds travel to find new places to grow. **Dandelion** seeds float away on the **wind** like little parachutes. Prickly **burrs** hitch a ride on **animal fur**. **Coconuts** can float across the **ocean**. And when animals eat fruit, they spread the seeds inside.',
+  q:[['What is inside a seed?','A baby plant and stored food',['A tiny bee','Only water','A small rock']],
+     ['What is the tough cover of a seed called?','The seed coat',['The petal','The bark','The shell of a snail']],
+     ['What three things does a seed need to sprout?','Water, warmth and air',['Snow, wind and darkness','Sand, salt and sugar','Pollen, nectar and bees']],
+     ['What is sprouting called?','Germination',['Pollination','Photosynthesis','Transpiration']],
+     ['What grows FIRST from a sprouting seed?','A tiny root',['A flower','A fruit','A big leaf']],
+     ['How do dandelion seeds travel?','They float on the wind',['They swim','Bees carry them','They roll downhill']],
+     ['How do burrs travel?','They stick to animal fur',['They float on the ocean','They blow in the wind','They dig tunnels']]],
+  b:[['Why can a seed sprout in the dark soil?','It uses its stored food',['It has its own flashlight','It eats the soil','It does not need any food']],
+     ['How can a coconut reach a faraway island?','By floating on the ocean',['By flying','By sticking to fur','By rolling on the road']],
+     ['Which happens LAST?','The first leaves start making food',['The seed soaks up water','A tiny root grows down','The seed coat cracks open']],
+     ['What is the main idea?','Seeds hold baby plants that sprout and travel to new places',['Seeds need sunlight to sprout','All seeds are coconuts','Roots grow from flowers']]]}
+];
 let lastStory=-1;
 function pickStory(){let k;do{k=Math.floor(Math.random()*STORIES.length)}while(k===lastStory&&STORIES.length>1);lastStory=k;return STORIES[k]}
 function rq(x){return Q(x[0],x[1],x[2],RHINT)}
 function gRead(){const s=L&&L.story||STORIES[0];return rq(P([...s.q,...s.b]))}
 function storyHtml(s){return `<div class="story"><div class="stt">${s.title}</div><p>${s.text.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p></div>`}
-function storyBtn(){return L&&L.story?`<div class="storybox hide" id="sbx">${storyHtml(L.story)}</div><button class="go alt sm2 rbtn" data-act="story">Read the story again</button>`:''}
-function storyCard(){showCard(`<div class="ct"><span>Story time</span><span>World 9-${L.l}</span></div><h2>${L.story.title}</h2>${storyHtml(L.story).replace('<div class="stt">'+L.story.title+'</div>','')}<p class="sm">The questions in this level are all about this story. You can read it again any time.</p><div class="row"><button class="go" data-act="storyok">I'm ready!</button></div>`)}
-function owlTalk(){TALK.kind='owl';TALK.voice=[440,560];$('#twho').textContent='Professor Hoot';$('#tgo').textContent='Read the story';$('#talk').classList.remove('bosstalk');
-  TALK.full=`Hoo-hoo! Professor Hoot here, the wisest owl in the library. Today's story is about ${L.story.topic}. Read it carefully, because every question in this level is about it!`;TALK.i=0;TALK.last=0;TALK.on=true;$('#talk').classList.remove('hide');$('#tp').textContent='';snd(520,.2,'sine',.07,1.4)}
+function storyBtn(){return L&&L.story?`<div class="storybox hide" id="sbx">${storyHtml(L.story)}</div><button class="go alt sm2 rbtn" data-act="story">Read the ${RW()} again</button>`:''}
+function storyCard(){showCard(`<div class="ct"><span>${L.w===11?'Plant facts':'Story time'}</span><span>World ${L.w+1}-${L.l}</span></div><h2>${L.story.title}</h2>${storyHtml(L.story).replace('<div class="stt">'+L.story.title+'</div>','')}<p class="sm">The questions in this level are all about this ${L.w===11?'lesson':'story'}. You can read it again any time.</p><div class="row"><button class="go" data-act="storyok">I'm ready!</button></div>`)}
+function owlTalk(){TALK.kind='owl';TALK.voice=[440,560];$('#twho').textContent='Professor Hoot';$('#tgo').textContent=L.w===11?'Read the lesson':'Read the story';$('#talk').classList.remove('bosstalk');
+  TALK.full=L.w===11?`Hoo-hoo! Professor Hoot here. I flew over from the library to teach you about ${L.story.topic}. Read it carefully, because every question in this level is about it!`:`Hoo-hoo! Professor Hoot here, the wisest owl in the library. Today's story is about ${L.story.topic}. Read it carefully, because every question in this level is about it!`;TALK.i=0;TALK.last=0;TALK.on=true;$('#talk').classList.remove('hide');$('#tp').textContent='';snd(520,.2,'sine',.07,1.4)}
 function owl(x,y,talking,fade=1){c.save();c.globalAlpha=fade;c.translate(x,y);const hov=Math.sin(T*3)*6,fl=Math.sin(T*14);
   c.fillStyle='rgba(0,0,0,.22)';ell(0,0,30,6);c.translate(0,-36+hov);
   glow(0,-50,90,'#ffd98a',.22);
@@ -1655,6 +1741,7 @@ const BLINES=[
 BLINES.push(['Ahem! I am {B}, and I have eaten every word in this library. Your story? Delicious! Do you even remember what it said?','Shhh! This is a LIBRARY, Doogoo. The only noise allowed is the sound of you getting the answers WRONG!','I have read a million books, rider. Let us see if you read just ONE. Chapter one: your DEFEAT!']);
 BLINES.push(['Ahem! I am {B}, at your service. Well, not REALLY at your service. You owe me 5 cents for this conversation!','Coins, rulers, grams and litres! I measure everything, and you measure up to... NOTHING!','Penny for your thoughts? Ha! I would never pay that much. Let us see if you can count my change!']);
 BLINES.push(['Now you see me, now you do not! I am {B}, master of patterns. Red, blue, red, blue... DEFEAT!','My stripes change colour, my graphs change shape, and your chances change to ZERO!','I have counted every vote in this garden, and 100 percent say you will lose. Bar none!']);
+BLINES.push(['CHOMP CHOMP! I am {B}, and this greenhouse is MY garden! I eat flies for breakfast and math riders for lunch!','Water me, feed me, and answer my questions... if you can! My roots go deeper than your plant facts!','You think you can grow up big and strong? Ha! I will snap your answers right out of the air!']);
 function bossTalk(gt){const B=BOSSES[L.w],lines=BLINES[L.w],ln=lines[Math.floor(Math.random()*lines.length)];
   TALK.kind='boss';TALK.voice=[150,240];TALK.full=ln.replace(/\{B\}/g,B.name).replace(/\{L\}/g,WORLDS[L.w].lv[L.l-1]);TALK.i=0;TALK.last=0;TALK.on=true;TALK.gt=gt;
   $('#twho').textContent=B.name;$('#tgo').textContent='Fight!';const t=$('#talk');t.classList.add('bosstalk');t.classList.remove('hide');$('#tp').textContent='';snd(110,.6,'sawtooth',.08,.5)}
@@ -1936,7 +2023,7 @@ function shopHtml(){const sec=(k,t)=>`<section class="grp"><h3>${t}</h3><div cla
 function addMiss(q){if(!q||!q.k)return;save.miss=save.miss||{};save.miss[q.k]=Math.min(5,(save.miss[q.k]||0)+1);store()}
 function track(q,ok){if(!L)return;save.st=save.st||{};const w=q&&q.k?+q.k.split(':')[0]:L.w,s=save.st[w]||(save.st[w]=[0,0]);s[0]++;if(ok)s[1]++;
   if(ok&&q&&q.k&&(q.rev||L.tricky)&&save.miss&&save.miss[q.k]){save.miss[q.k]--;if(save.miss[q.k]<=0)delete save.miss[q.k]}store()}
-const missList=()=>Object.entries(save.miss||{}).filter(([k,v])=>v>0&&k.split(':')[0]!=='8').sort((a,b)=>b[1]-a[1]);
+const missList=()=>Object.entries(save.miss||{}).filter(([k,v])=>v>0&&!['8','11'].includes(k.split(':')[0])).sort((a,b)=>b[1]-a[1]);
 const missName=k=>{const[w,l]=k.split(':').map(Number);return WORLDS[w]?`${WORLDS[w].topic}: ${WORLDS[w].lv[l-1]}`:k};
 function startTricky(){const ks=missList().slice(0,6).map(x=>x[0]);if(!ks.length)return;hideCard();startLevel(+ks[0].split(':')[0],2,ks)}
 function trickyUI(){const n=missList().reduce((a,x)=>a+x[1],0),b=$('#tricky');b.classList.toggle('hide',!(mode==='map'&&n>0));b.querySelector('.tk').textContent=n}
